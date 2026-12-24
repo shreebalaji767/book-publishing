@@ -335,3 +335,115 @@ body.dark .book-card h3,body.dark .book-card .author{color:#f8f3e9}
  @keyframes gentle-nonsense{0%,100%{transform:rotate(-1deg)}50%{transform:rotate(1deg)}}
 }
 @media(prefers-reduced-motion:reduce){.bureau-kicker{animation:none}}
+
+
+/* ASTERFOLD COLOR SYSTEM — 60/30/10 with balanced warm/cool accents */
+:root{
+ --paper:#f6f1e8;
+ --surface:#fffdf8;
+ --ink:#26363b;
+ --muted:#68777a;
+ --line:#d9ded7;
+ --accent:#bd5b45;
+ --accent-soft:#f0ddd5;
+ --panel:#e7eee8;
+}
+body{
+ background-color:var(--paper);
+ background-image:radial-gradient(#d6ded7 1px,transparent 1px);
+ background-size:26px 26px;
+ color:var(--ink);
+}
+::selection{background:#bd5b45;color:#fffdf8}
+.header,.footer{background:#fffdf8;border-color:#26363b}
+.header{box-shadow:0 4px 0 #dce6dc}
+.brand{color:#26363b;text-shadow:none}
+.brand span{color:#bd5b45;border-color:#bd5b45}
+nav a{background:#e7eee8;color:#26363b;border-color:transparent}
+nav a:nth-child(2){background:#f3e8cf}
+nav a:nth-child(3){background:#f0ddd5}
+nav a:hover,nav a.active{background:#26363b;color:#fffdf8}
+.theme{background:#f3e8cf;color:#26363b;border-color:#26363b;box-shadow:3px 3px 0 #26363b}
+.bureau-hero{background:#fffdf8;border-color:#26363b;box-shadow:9px 9px 0 #dce6dc}
+.bureau-topline,.bureau-bottomline{color:#68777a}
+.bureau-rail{color:#bd5b45;border-color:#d9ded7}
+.bureau-kicker{background:#e7eee8;border-color:#b9cbbd;color:#42634d}
+.live-dot{background:#bd5b45;box-shadow:0 0 0 4px #f0ddd5}
+.bureau-copy h1{color:#26363b;text-shadow:none}
+.bureau-copy h1 em{color:#bd5b45;text-decoration-color:#d6ad58}
+.bureau-lede{color:#68777a}
+.dark-button{background:#26363b;color:#fffdf8;border-color:#26363b}
+.dark-button:hover{background:#bd5b45;border-color:#bd5b45}
+.text-link,.manifesto-link{background:#e7eee8;border-color:#b9cbbd;color:#42634d}
+.bureau-rule{background:linear-gradient(90deg,#bd5b45 0 34%,#d6ad58 34% 67%,#7d9a85 67% 100%)}
+.bureau-meta>div{background:#f3e8cf;border-color:#e4d2a8;box-shadow:3px 3px 0 #eadfca}
+.bureau-meta>div:nth-child(2){background:#e7eee8;border-color:#b9cbbd;box-shadow:3px 3px 0 #dce6dc}
+.bureau-meta>div:nth-child(3){background:#f0ddd5;border-color:#e4c0b5;box-shadow:3px 3px 0 #ecd8d1}
+.meta-label{color:#68777a}
+.bureau-meta strong{color:#26363b}
+.bureau-seal{background:#f3e8cf;border-color:#bd5b45;color:#bd5b45;box-shadow:5px 5px 0 #e8d7c4}
+.bureau-seal:before{border-color:#bd5b45}
+.bureau-seal strong{color:#26363b}
+.manifesto{background:#e7eee8;border-color:#26363b;box-shadow:9px 9px 0 #dce6dc}
+.manifesto-label{color:#bd5b45}
+.manifesto-label span+span{color:#68777a}
+.manifesto-quote{color:#26363b;text-shadow:none}
+.manifesto-quote em{color:#bd5b45}
+.manifesto-note{color:#68777a}
+.page-hero{background:#e7eee8;border-color:#26363b;box-shadow:8px 8px 0 #dce6dc}
+.page-hero h1,.section-head h2,.contents h2{color:#26363b;text-shadow:none}
+.page-hero h1 em{color:#bd5b45}
+.page-hero>p:last-child{color:#68777a}
+.section{background:#fffdf8;border-color:#26363b;box-shadow:6px 6px 0 #e1e6df}
+.book-card{background:#f3e8cf;border-color:#e4d2a8;box-shadow:4px 4px 0 #eadfca}
+.book-card:nth-child(even){background:#e7eee8;border-color:#b9cbbd;box-shadow:4px 4px 0 #dce6dc}
+.book-card:nth-child(3n){background:#f0ddd5;border-color:#e4c0b5;box-shadow:4px 4px 0 #ecd8d1}
+.book-card:hover{background:#fffdf8;border-color:#bd5b45;box-shadow:7px 9px 0 #dce6dc}
+.book-card h3{color:#26363b}
+.book-card .author{color:#68777a}
+.genre{background:#fffdf8;color:#a64d3c;border-color:#d9a195}
+.search,select{border-color:#b9cbbd;background:#fffdf8;color:#26363b;box-shadow:3px 3px 0 #dce6dc}
+.search input{color:#26363b}
+.empty{background:#f3e8cf;border-color:#d6ad58}
+.empty h3{color:#bd5b45}
+.detail-layout{background:#e7eee8;border-color:#26363b;border-left-color:#bd5b45;box-shadow:8px 8px 0 #dce6dc}
+.detail-copy h1{color:#26363b;text-shadow:none}
+.subtitle{color:#bd5b45}
+.description,.book-editorial,.prose{color:#68777a}
+.book-editorial{background:#f3e8cf;border-color:#e4d2a8;box-shadow:4px 4px 0 #eadfca}
+.book-editorial h2,.prose h2{color:#26363b}
+.contents{background:#fffdf8;border-color:#26363b;box-shadow:5px 5px 0 #dce6dc}
+.chapter-list li{border-color:#d9ded7}
+.chapter-list a:hover{background:#e7eee8}
+.chapter-num,.chapter-arrow{color:#bd5b45}
+.prose{background:#fffdf8;border-color:#26363b;box-shadow:6px 6px 0 #dce6dc}
+.reader{background:#fffdf8;border-color:#26363b;box-shadow:8px 8px 0 #dce6dc}
+.reader-tools{background:#e7eee8;border-color:#b9cbbd}
+.reader-tools button{background:#fffdf8;border-color:#b9cbbd;color:#26363b}
+.reader-title{background:#f3e8cf;border-color:#d6ad58}
+.reader-title h1{color:#26363b;text-shadow:none}
+.reader-content{background:#fffdf8;border-color:#d9ded7;color:#303b3c}
+.reader-content h1,.reader-content h2,.reader-content h3{color:#a64d3c}
+.reader-nav{background:#e7eee8;border-color:#b9cbbd;color:#42634d}
+.toast{background:#26363b;border-color:#d6ad58;box-shadow:4px 4px 0 #bd5b45}
+body.dark{
+ --paper:#202b2d;--surface:#293638;--ink:#f5f0e7;--muted:#bdc9c5;
+ --line:#465653;--accent:#e58a70;--accent-soft:#49332f;--panel:#2c3c38;
+ background-color:var(--paper);
+ background-image:radial-gradient(#40514d 1px,transparent 1px);
+}
+body.dark .header,body.dark .footer,body.dark .bureau-hero,body.dark .section,body.dark .reader,body.dark .prose,body.dark .contents{background:#293638}
+body.dark .brand,body.dark .bureau-copy h1,body.dark .page-hero h1,body.dark .section-head h2,body.dark .contents h2,body.dark .detail-copy h1,body.dark .reader-title h1{color:#f5f0e7;text-shadow:none}
+body.dark .bureau-lede,body.dark .page-hero>p:last-child,body.dark .description,body.dark .book-editorial,body.dark .prose{color:#bdc9c5}
+body.dark .manifesto{background:#2c3c38;border-color:#758b7d}
+body.dark .manifesto-quote{color:#f5f0e7}
+body.dark .reader-content{background:#222e30;color:#f5f0e7;border-color:#465653}
+body.dark .book-card{background:#3c4035;border-color:#77704f}
+body.dark .book-card:nth-child(even){background:#30423a;border-color:#607b69}
+body.dark .book-card:nth-child(3n){background:#493632;border-color:#855c50}
+body.dark .book-card h3,body.dark .book-card .author{color:#f5f0e7}
+body.dark .reader-tools,body.dark .reader-nav{background:#2c3c38}
+@media(max-width:760px){
+ .bureau-hero{background:#fffdf8}
+ .manifesto{background:#e7eee8}
+}

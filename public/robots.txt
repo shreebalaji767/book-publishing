@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://shreebalaji767.github.io/book-publishing/sitemap-index.xml

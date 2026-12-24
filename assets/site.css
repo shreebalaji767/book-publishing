@@ -33,3 +33,81 @@
 @media(max-width:760px){.absurd-hero{padding:70px 8vw 28px;min-height:590px;background:linear-gradient(155deg,transparent 0 78%,var(--panel) 78% 100%)}.hero-stamp{right:8vw;top:42px;width:88px;height:88px}.hero-stamp strong{font-size:25px}.absurd-hero h1{font-size:clamp(54px,14vw,82px);margin-top:75px}.absurd-lede{font-size:12px;max-width:390px}.hero-foot{margin-top:65px;font-size:7px}.principles{padding:58px 8vw;grid-template-columns:1fr;gap:25px}.principle-list article{grid-template-columns:25px 1fr;gap:12px}.principle-list b{grid-column:2}.notice-band{padding:42px 8vw;gap:16px}.notice-symbol{font-size:42px}.bottom-manifesto{padding:65px 8vw 75px}}
 
 .book-editorial{max-width:760px;margin:58px auto 0;padding-top:30px;border-top:1px solid var(--line);font:14px/2 var(--sans);color:var(--muted)}.book-editorial h2{font:32px Georgia,serif;color:var(--ink);margin:0 0 22px}.book-editorial p{margin:0 0 18px}.book-editorial+.book-editorial{margin-top:42px}.contents{margin-top:70px}
+
+
+/* Asterfold Press — refreshed editorial interface */
+:root{--paper:#f7f7f3;--ink:#171a20;--muted:#69717d;--line:#dfe2e5;--accent:#c34b32;--panel:#eceeea;--sans:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+body{background:var(--paper);color:var(--ink);-webkit-font-smoothing:antialiased}
+.header{background:var(--paper);height:76px;padding:0 max(6vw,24px);font-family:var(--sans)}
+.brand{font-size:12px;font-weight:850;letter-spacing:.13em}
+.brand span{font-size:9px;letter-spacing:.09em}
+nav{gap:30px;font-size:11px;font-weight:650}
+nav a:hover,nav a.active{color:var(--accent)}
+.theme{width:34px;height:34px;border:1px solid var(--line);border-radius:50%}
+.eyebrow{font:750 9px var(--sans);letter-spacing:.19em;text-transform:uppercase}
+.absurd-hero{min-height:630px;padding:88px 12vw 35px;background:linear-gradient(110deg,var(--paper) 0 69%,#e9e9e3 69% 100%)}
+.absurd-hero h1{font-size:clamp(62px,9.3vw,118px);line-height:.9;letter-spacing:-.07em;margin:40px 0 26px}
+.absurd-hero h1 em,.page-hero h1 em,.principle-intro h2 em,.bottom-manifesto h2 em{color:var(--accent)}
+.hero-stamp{border-color:var(--accent);color:var(--accent)}
+.absurd-lede{font:13px/1.95 var(--sans);max-width:470px}
+.hero-foot{font:8px var(--sans);letter-spacing:.14em}
+.button{font:750 9px var(--sans);letter-spacing:.1em;transition:transform .2s}
+.button:hover{transform:translateY(-2px)}
+.dark-button{background:var(--ink);color:white}
+.section{padding:72px 8vw}
+.section-head h2{font-size:clamp(32px,4vw,46px);letter-spacing:-.04em}
+.book-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.book-card{min-height:190px;padding:23px 20px 20px;border:1px solid var(--line);background:rgba(255,255,255,.45);display:flex;flex-direction:column;align-items:flex-start;transition:transform .2s,border-color .2s,background .2s}
+.book-card:hover{transform:translateY(-4px);border-color:var(--accent);background:#fff}
+.genre{font:750 8px var(--sans);letter-spacing:.13em;color:var(--accent);margin:0 0 25px}
+.book-card h3{font-size:22px;line-height:1.15;letter-spacing:-.025em;margin:auto 0 9px}
+.book-card .author{font:10px var(--sans);color:var(--muted);margin:0}
+.page-hero{background:var(--panel);padding:82px 12vw 58px}
+.page-hero h1{font-size:clamp(48px,7vw,82px);letter-spacing:-.06em}
+.page-hero>p:last-child{font:12px/1.8 var(--sans);color:var(--muted)}
+.catalogue-tools{gap:12px}
+.search{background:white;border:1px solid var(--line);padding:0 14px}
+.search input{font:11px var(--sans)}
+select{background:var(--paper);font:10px var(--sans)}
+.detail-layout{max-width:960px;margin:45px auto 0;padding:46px 48px;background:var(--panel);border-left:3px solid var(--accent)}
+.detail-copy h1{font-size:clamp(38px,5vw,66px);letter-spacing:-.05em}
+.subtitle{color:var(--accent);font-size:19px}
+.description{font:12px/1.9 var(--sans);color:var(--muted)}
+.meta{font:9px var(--sans)}
+.meta span{border:1px solid var(--line);padding:7px 10px}
+.contents{margin:66px auto 0}
+.contents h2{font-size:34px;letter-spacing:-.04em}
+.chapter-list a{align-items:center;padding:19px 12px;transition:background .2s,padding .2s}
+.chapter-list a:hover{background:var(--panel);padding-left:18px}
+.chapter-num{font:750 9px var(--sans);color:var(--accent)}
+.reader{max-width:940px}
+.reader-tools button{font:750 9px var(--sans);letter-spacing:.04em;padding:9px 12px}
+.reader-tools button:hover{border-color:var(--accent);color:var(--accent)}
+.reader-title h1{letter-spacing:-.045em}
+.reader-nav{font:750 9px var(--sans);letter-spacing:.08em}
+.footer{font:9px var(--sans);letter-spacing:.04em}
+.book-editorial{font:13px/2 var(--sans)}
+@media(max-width:900px){.book-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){
+.header{height:68px;padding:0 6vw}.brand{font-size:10px}nav{gap:16px;font-size:10px}
+.absurd-hero{padding:68px 8vw 28px;min-height:590px;background:linear-gradient(155deg,var(--paper) 0 78%,#e9e9e3 78% 100%)}
+.hero-stamp{right:8vw;top:38px;width:88px;height:88px}.hero-stamp strong{font-size:25px}
+.absurd-hero h1{font-size:clamp(55px,14vw,84px);margin-top:80px}.absurd-lede{font-size:11px}.hero-foot{margin-top:65px}
+.principles{padding:58px 8vw;grid-template-columns:1fr;gap:25px}
+.section{padding:52px 6vw}.book-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.book-card{min-height:170px;padding:17px 14px}.book-card h3{font-size:18px}
+.page-hero{padding:65px 8vw 42px}.catalogue-tools{flex-direction:column}.catalogue-tools select{height:42px}
+.detail-layout{margin-top:32px;padding:30px 22px}.detail-copy h1{font-size:34px}
+.reader{padding:20px 18px 60px}.reader-tools{align-items:flex-start;flex-direction:column}.reader-title{padding:45px 0 25px}.reader-content{font-size:17px}
+.footer{flex-direction:column}.contents{margin-top:45px}
+}
+@media(max-width:380px){.book-grid{grid-template-columns:1fr}}
+body.dark{--paper:#15191f;--ink:#f1f0eb;--muted:#a2aab3;--line:#343b43;--accent:#f0785e;--panel:#20262e}
+body.dark .header{background:var(--paper)}
+body.dark .absurd-hero{background:linear-gradient(110deg,var(--paper) 0 69%,#20262e 69% 100%)}
+body.dark .book-card{background:#1b2128}
+body.dark .book-card:hover{background:#252d36}
+body.dark .search{background:#1b2128}
+body.dark select{background:var(--paper)}
+body.dark .dark-button{background:#f1f0eb;color:#15191f}
+@media(max-width:760px){body.dark .absurd-hero{background:linear-gradient(155deg,var(--paper) 0 78%,#20262e 78% 100%)}}

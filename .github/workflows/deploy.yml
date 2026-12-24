@@ -1,4 +1,4 @@
-name: Deploy NovelVerse to GitHub Pages
+name: Deploy Book Publishing Site
 on:
   push:
     branches: [main]

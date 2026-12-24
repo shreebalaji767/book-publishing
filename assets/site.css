@@ -1349,3 +1349,51 @@ body{margin:0}
   .book-card{padding:12px}
   .book-card h3{font-size:15px}
 }
+
+
+/* CATALOGUE — compact square book cards, never wide horizontal panels */
+body[data-page="books"] .catalogue .book-grid{
+  grid-template-columns:repeat(auto-fill,minmax(165px,190px))!important;
+  grid-auto-rows:190px;
+  justify-content:start;
+  align-items:start;
+  gap:16px;
+}
+body[data-page="books"] .catalogue .book-card{
+  width:100%;
+  height:190px;
+  min-height:0!important;
+  aspect-ratio:1 / 1;
+  padding:16px;
+  overflow:hidden;
+  border-radius:13px;
+}
+body[data-page="books"] .catalogue .book-card h3{
+  font-size:18px;
+  line-height:1.15;
+  margin:auto 0 7px;
+}
+body[data-page="books"] .catalogue .book-card .author{
+  display:-webkit-box;
+  -webkit-line-clamp:2;
+  -webkit-box-orient:vertical;
+  overflow:hidden;
+  line-height:1.45;
+}
+@media(max-width:760px){
+  body[data-page="books"] .catalogue .book-grid{
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    grid-auto-rows:165px;
+    gap:12px;
+  }
+  body[data-page="books"] .catalogue .book-card{
+    height:165px;
+    padding:14px;
+  }
+  body[data-page="books"] .catalogue .book-card h3{font-size:16px}
+}
+@media(max-width:360px){
+  body[data-page="books"] .catalogue .book-grid{grid-auto-rows:150px;gap:9px}
+  body[data-page="books"] .catalogue .book-card{height:150px;padding:11px}
+  body[data-page="books"] .catalogue .book-card h3{font-size:15px}
+}

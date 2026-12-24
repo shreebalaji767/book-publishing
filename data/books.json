@@ -31,6 +31,35 @@
     "published": true,
     "featured": true,
     "language": "English",
-    "chapterFile": "architecture-of-power.json"
+    "chapterFile": "architecture-of-power.json",
+    "synopsis": [
+      "Power is rarely as complicated as people make it. Unfortunately, people are involved.",
+      "Throughout history, individuals have pursued influence, authority, recognition, wealth, and control, often convincing themselves that their ambitions are guided by principles far more noble than their actual intentions.",
+      "Some seek power to command others. Some seek it to protect themselves. Others merely want to ensure that nobody questions their decisions, particularly when those decisions are questionable.",
+      "The Architecture of Power examines the principles that govern influence, ambition, reputation, human relationships, strategic thinking, and the peculiar behavior of people who believe themselves indispensable.",
+      "Across forty-eight principles, it explores the unspoken rules behind authority, the psychology of persuasion, the advantages of patience, the dangers of desperation, and the curious contradictions that emerge whenever human beings compete for importance.",
+      "It considers why silence can appear intelligent, why confidence is sometimes mistaken for competence, why institutions frequently reward appearances over results, and why the pursuit of control can eventually become another form of dependence.",
+      "Some principles are practical. Others are uncomfortable. A few may seem unnecessarily specific until an unfortunate personal experience makes them understandable.",
+      "This is not a promise that understanding power will make life easier. People are complicated, circumstances are unpredictable, and even the most carefully constructed strategy must eventually contend with someone who has misunderstood the instructions.",
+      "After all, power is a serious subject.",
+      "People's methods of pursuing it are not always equally serious."
+    ],
+    "authorsNote": [
+      "This book began with a relatively simple observation: human beings spend an extraordinary amount of time trying to understand, acquire, maintain, demonstrate, and occasionally recover power.",
+      "They do so in governments, businesses, institutions, families, friendships, professional relationships, and practically every environment where two or more people can disagree about who should make the decisions.",
+      "The interesting part is not that power exists. It is how people behave around it.",
+      "Intelligence becomes a performance. Confidence becomes a qualification. Humility becomes a strategy. Silence becomes a statement. And occasionally, an ordinary disagreement develops the administrative complexity of an international treaty.",
+      "The forty-eight principles presented here examine these behaviors through the lenses of strategy, psychology, observation, and satire.",
+      "The intention is not to suggest that every person is manipulative, every relationship transactional, or every interaction an elaborate contest for dominance. Such a worldview would be exhausting, even by the standards of people who enjoy making simple matters unnecessarily complicated.",
+      "Instead, this book invites readers to recognize the patterns that often go unnoticed.",
+      "Some principles may offer useful guidance. Others may challenge familiar assumptions. Still others may simply describe situations that readers recognize with an uncomfortable degree of accuracy.",
+      "The explanations are deliberately serious, even when the conclusions are not entirely reasonable. This is intentional. Human behavior often becomes most revealing when examined without the comforting assumption that people always act according to their stated intentions.",
+      "There is no guarantee that these principles will make anyone powerful.",
+      "They may, however, make certain situations considerably easier to recognize.",
+      "And recognition, as it happens, is considerably cheaper than learning every lesson through personal experience.",
+      "One final observation:",
+      "The pursuit of power is an interesting undertaking. The pursuit of understanding it is a more useful one.",
+      "The distinction is worth remembering, particularly when someone offers you a promotion that comes with additional responsibilities but no additional authority."
+    ]
   }
 ]

@@ -1,0 +1,17 @@
+[
+  {
+    "id": "sample-book",
+    "slug": "sample-book",
+    "title": "Your First Book",
+    "subtitle": "A place for your next story",
+    "author": "Your Name",
+    "description": "Your catalogue is ready. Add your own book details and chapters to begin publishing.",
+    "genres": ["Fiction"],
+    "status": "draft",
+    "published": false,
+    "featured": false,
+    "cover": "",
+    "language": "English",
+    "chapterFile": "sample-book.json"
+  }
+]

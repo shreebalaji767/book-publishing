@@ -1,0 +1,16 @@
+title: Book Publishing
+description: Independent stories. Thoughtfully published.
+url: https://shreebalaji767.github.io
+baseurl: /book-publishing
+exclude:
+  - src
+  - site
+  - public
+  - node_modules
+  - package.json
+  - package-lock.json
+  - astro.config.mjs
+  - tsconfig.json
+  - README.md
+  - .github
+  - "*.astro"

@@ -1,0 +1,11 @@
+{
+  "book": "sample-book",
+  "chapters": [
+    {
+      "number": 1,
+      "title": "A New Beginning",
+      "published": false,
+      "content": "This is a private draft chapter template.\n\nReplace this text with your own chapter. Set published to true only when it is ready for readers.\n\nSeparate paragraphs with a blank line."
+    }
+  ]
+}

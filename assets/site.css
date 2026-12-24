@@ -1014,3 +1014,19 @@ body.dark input::placeholder,body.dark textarea::placeholder{color:#B9CFBF!impor
 body.dark .button,body.dark .install-app{color:#172629!important}
 body.dark .dark-button{color:#172629!important}
 body.dark .toast{color:#172629!important}
+
+
+/* ASTERFOLD THEME TRANSITION — smooth, deliberate light/dark handoff */
+:root{--theme-transition:520ms cubic-bezier(.22,.7,.22,1)}
+body,body *:not(.motion-reveal){
+ transition-property:background-color,color,border-color,box-shadow,text-decoration-color,fill,stroke;
+ transition-duration:var(--theme-transition);
+ transition-timing-function:cubic-bezier(.22,.7,.22,1);
+}
+body{transition:background-color 620ms cubic-bezier(.22,.7,.22,1),color 520ms cubic-bezier(.22,.7,.22,1),background-image 520ms ease}
+.theme{transition:background-color 420ms ease,color 420ms ease,border-color 420ms ease,box-shadow 420ms ease,transform 620ms cubic-bezier(.2,.8,.2,1)!important}
+body.theme-switching .theme{transform:rotate(360deg) scale(1.12)}
+body.theme-switching .header{box-shadow:0 5px 0 var(--line),0 12px 34px rgba(30,35,38,.10)}
+@media(prefers-reduced-motion:reduce){
+ body,body *,body *::before,body *::after{transition:none!important;animation:none!important}
+}

@@ -932,3 +932,85 @@ body.dark .header{background:rgba(23,38,41,.96)!important}
  body.dark .bureau-hero{background:var(--surface)!important}
  body.dark .manifesto{background:var(--panel)!important}
 }
+
+
+/* FINAL DARK-THEME TEXT TOKENS — consistent warm-ivory typography */
+body.dark{
+ --ink:#F6F1E8!important;
+ --muted:#C2CEC5!important;
+ --accent:#E58A70!important;
+ --gold:#E2C995!important;
+ --sage:#B9CFBF!important;
+}
+body.dark,body.dark main,body.dark main p,body.dark main li,
+body.dark main label,body.dark main small,body.dark main .muted,
+body.dark .reader-title .muted,body.dark .reader-content,
+body.dark .reader-content p,body.dark .reader-content li,
+body.dark .reader-content blockquote,body.dark .reader-content strong,
+body.dark .reader-content em,body.dark .book-editorial p,
+body.dark .description,body.dark .prose,body.dark .prose p,
+body.dark .manifesto-note,body.dark .bureau-lede,
+body.dark .page-hero>p:last-child,body.dark .book-card .author,
+body.dark .empty p,body.dark .meta,body.dark .meta-label,
+body.dark .bureau-topline,body.dark .bureau-bottomline,
+body.dark .bureau-rail,body.dark .footer,body.dark .loading{
+ color:#F6F1E8!important;
+}
+body.dark .reader-content,
+body.dark .reader-content *{
+ color:#F6F1E8!important;
+}
+body.dark .reader-content a,
+body.dark .reader-content a *,
+body.dark .prose a,
+body.dark .chapter-list a:hover,
+body.dark .manifesto-link,
+body.dark .reader-nav a{
+ color:#E2C995!important;
+}
+body.dark .reader-content .muted,
+body.dark .reader-content small,
+body.dark .reader-title .muted,
+body.dark .book-card .author,
+body.dark .description,
+body.dark .meta,
+body.dark .footer,
+body.dark .bureau-lede,
+body.dark .manifesto-note,
+body.dark .page-hero>p:last-child{
+ color:#C2CEC5!important;
+}
+body.dark .reader-content h1,
+body.dark .reader-content h2,
+body.dark .reader-content h3,
+body.dark .reader-content h4,
+body.dark .reader-title h1,
+body.dark .detail-copy h1,
+body.dark .book-editorial h2,
+body.dark .contents h2,
+body.dark .section-head h2,
+body.dark .page-hero h1,
+body.dark .bureau-copy h1,
+body.dark .book-card h3,
+body.dark .empty h3{
+ color:#FFF9EF!important;
+}
+body.dark .reader-content strong,
+body.dark .reader-content b{font-weight:700;color:#FFF9EF!important}
+body.dark .reader-content em,
+body.dark .reader-content i{color:#D5E4D8!important}
+body.dark .reader-content hr{border-color:#49605B!important}
+body.dark .reader-content blockquote{
+ border-left:3px solid #E58A70!important;
+ background:#263B3E!important;
+}
+body.dark .brand-name,body.dark .header nav a{color:#F6F1E8!important}
+body.dark .brand-office,body.dark .eyebrow,body.dark .genre,
+body.dark .subtitle,body.dark .chapter-num,body.dark .chapter-arrow,
+body.dark .empty-mark{color:#E58A70!important}
+body.dark input,body.dark select,body.dark textarea,
+body.dark input[type="search"]{color:#F6F1E8!important}
+body.dark input::placeholder,body.dark textarea::placeholder{color:#B9CFBF!important;opacity:1}
+body.dark .button,body.dark .install-app{color:#172629!important}
+body.dark .dark-button{color:#172629!important}
+body.dark .toast{color:#172629!important}

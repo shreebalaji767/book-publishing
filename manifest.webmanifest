@@ -1,1 +1,23 @@
-{"name":"Asterfold Press","short_name":"Asterfold","start_url":"/book-publishing/","scope":"/book-publishing/","display":"standalone","background_color":"#f5f1e8","theme_color":"#f5f1e8","description":"Independent stories. Thoughtfully published.","icons":[]}
+{
+  "name": "Asterfold Press — Office of Narrative Affairs",
+  "short_name": "Asterfold",
+  "start_url": "/book-publishing/",
+  "scope": "/book-publishing/",
+  "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
+  "orientation": "any",
+  "background_color": "#f6f1e8",
+  "theme_color": "#26363b",
+  "description": "Independent stories. Thoughtfully published.",
+  "icons": [
+    {
+      "src": "/book-publishing/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

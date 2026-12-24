@@ -1,4 +1,4 @@
-const CACHE='book-publishing-static-v7';
+const CACHE='book-publishing-static-v8';
 const BASE='/book-publishing/';
 const CORE=[
   BASE,BASE+'index.html',BASE+'books/',BASE+'books/index.html',

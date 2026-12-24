@@ -47,4 +47,39 @@ function initMotion(){
  }
 }
 
-(async()=>{document.querySelectorAll('[data-year]').forEach(e=>e.textContent=new Date().getFullYear());initTheme();initMotion();const published=await loadBooks();const page=document.body.dataset.page;if(page==='home')renderHome(published);if(page==='books')renderCatalogue(published);if(page==='book')renderBook(published);if(page==='reader')renderReader(published);if('serviceWorker'in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register(url('sw.js')).catch(()=>{}))}})();
+
+function initInstall(){
+ let deferredPrompt=null;
+ const navs=document.querySelectorAll('.header nav');
+ navs.forEach(nav=>{
+  if(nav.querySelector('.install-app'))return;
+  const button=document.createElement('button');
+  button.type='button';button.className='install-app';button.textContent='＋ INSTALL APP';
+  button.setAttribute('aria-label','Install Asterfold Press app');
+  const theme=nav.querySelector('.theme');
+  nav.insertBefore(button,theme||null);
+  button.addEventListener('click',async()=>{
+   if(window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone){toast('Asterfold Press is already installed');return}
+   if(deferredPrompt){
+    deferredPrompt.prompt();
+    const choice=await deferredPrompt.userChoice;
+    if(choice&&choice.outcome==='accepted')toast('Asterfold Press installation started');
+    deferredPrompt=null;button.classList.remove('install-ready');button.textContent='＋ INSTALL APP';
+    return;
+   }
+   const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
+   toast(ios?'To install: tap Share, then “Add to Home Screen”.':'To install: open your browser menu and choose “Install app” or “Add to Home screen”.');
+  });
+  if(window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone)button.hidden=true;
+ });
+ window.addEventListener('beforeinstallprompt',event=>{
+  event.preventDefault();deferredPrompt=event;
+  document.querySelectorAll('.install-app').forEach(button=>{button.hidden=false;button.classList.add('install-ready');button.textContent='↓ INSTALL APP'});
+ });
+ window.addEventListener('appinstalled',()=>{
+  deferredPrompt=null;document.querySelectorAll('.install-app').forEach(button=>button.hidden=true);
+  toast('Asterfold Press is installed');
+ });
+}
+
+(async()=>{document.querySelectorAll('[data-year]').forEach(e=>e.textContent=new Date().getFullYear());initTheme();initMotion();initInstall();const published=await loadBooks();const page=document.body.dataset.page;if(page==='home')renderHome(published);if(page==='books')renderCatalogue(published);if(page==='book')renderBook(published);if(page==='reader')renderReader(published);if('serviceWorker'in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register(url('sw.js')).catch(()=>{}))}})();

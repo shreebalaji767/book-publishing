@@ -12,7 +12,6 @@
     "status": "draft",
     "published": false,
     "featured": false,
-    "cover": "",
     "language": "English",
     "chapterFile": "sample-book.json"
   },
@@ -31,7 +30,6 @@
     "status": "Complete",
     "published": true,
     "featured": true,
-    "cover": "",
     "language": "English",
     "chapterFile": "architecture-of-power.json"
   }

@@ -1019,7 +1019,7 @@ body.dark .toast{color:#172629!important}
 /* ASTERFOLD THEME TRANSITION — smooth, deliberate light/dark handoff */
 :root{--theme-transition:520ms cubic-bezier(.22,.7,.22,1)}
 body,body *:not(.motion-reveal){
- transition-property:background-color,color,border-color,box-shadow,text-decoration-color,fill,stroke;
+ transition-property:background-color,color,border-color,box-shadow,text-decoration-color,fill,stroke,transform,opacity;
  transition-duration:var(--theme-transition);
  transition-timing-function:cubic-bezier(.22,.7,.22,1);
 }

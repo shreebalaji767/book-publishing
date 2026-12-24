@@ -1311,3 +1311,41 @@ body{margin:0}
   .reader{width:calc(100% - 28px)!important}
 }
 
+
+
+/* COMPACT BOOK TILES — smaller, near-square cards instead of stretched rectangles */
+.book-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),220px));
+  justify-content:start;
+  align-items:stretch;
+  gap:18px;
+}
+.book-card{
+  width:100%;
+  min-width:0;
+  min-height:0;
+  aspect-ratio:1 / 1;
+  padding:18px;
+  border-radius:14px;
+  justify-content:space-between;
+}
+.book-card .genre{margin:0 0 12px;font-size:8px}
+.book-card h3{
+  margin: auto 0 8px;
+  font-size:clamp(17px,1.35vw,20px);
+  line-height:1.16;
+  overflow-wrap:anywhere;
+}
+.book-card .author{font-size:10px}
+.book-card:hover{transform:translateY(-4px) rotate(-.35deg)}
+@media(max-width:760px){
+  .book-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .book-card{aspect-ratio:1 / 1;min-height:0;padding:15px;border-radius:12px}
+  .book-card h3{font-size:17px}
+}
+@media(max-width:360px){
+  .book-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .book-card{padding:12px}
+  .book-card h3{font-size:15px}
+}

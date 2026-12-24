@@ -153,3 +153,60 @@ body.dark .dark-button{background:var(--ink);color:var(--paper);border-color:var
  .detail-layout{margin-left:0;margin-right:0}
 }
 @media(max-width:420px){.header{gap:10px}.header nav{gap:10px}.brand{letter-spacing:.08em}}
+
+
+/* ASTERFOLD — distinct institutional editorial identity */
+.home-main{overflow:hidden}
+.bureau-hero{position:relative;min-height:690px;padding:26px max(var(--gutter),calc((100% - 1180px)/2)) 22px;background:var(--paper);border-bottom:1px solid var(--line)}
+.bureau-topline,.bureau-bottomline{display:flex;justify-content:space-between;gap:16px;color:var(--muted);font:700 8px var(--sans);letter-spacing:.16em}
+.bureau-topline{padding:9px 0 20px;border-bottom:1px solid var(--line)}
+.bureau-grid{position:relative;display:grid;grid-template-columns:52px minmax(0,1fr) 170px;gap:36px;align-items:center;min-height:550px;padding:45px 0 50px}
+.bureau-rail{align-self:stretch;display:flex;flex-direction:column;align-items:center;justify-content:space-between;border-right:1px solid var(--line);color:var(--muted);font:7px var(--sans);letter-spacing:.16em}
+.rail-vertical{writing-mode:vertical-rl;transform:rotate(180deg)}
+.rail-index{writing-mode:vertical-rl;font-size:6px}
+.bureau-copy{max-width:800px;padding:20px 0}
+.bureau-kicker{display:flex;align-items:center;gap:10px;color:var(--accent);font:700 9px var(--sans);letter-spacing:.17em}
+.live-dot{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
+.bureau-copy h1{margin:36px 0 25px;font-size:clamp(68px,10vw,136px);font-weight:400;line-height:.82;letter-spacing:-.085em}
+.bureau-copy h1 em{color:var(--accent);font-weight:400}
+.bureau-lede{max-width:490px;margin:0;color:var(--muted);font:13px/2 var(--sans)}
+.bureau-actions{display:flex;align-items:center;gap:28px;flex-wrap:wrap;margin-top:32px}
+.text-link,.manifesto-link{font:700 8px var(--sans);letter-spacing:.12em;color:var(--accent)}
+.text-link span,.manifesto-link span{padding-left:8px}
+.bureau-rule{height:1px;max-width:740px;margin:55px 0 20px;background:var(--line)}
+.bureau-meta{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;max-width:760px}
+.bureau-meta>div{display:flex;flex-direction:column;gap:8px}
+.meta-label{color:var(--muted);font:700 7px var(--sans);letter-spacing:.15em}
+.bureau-meta strong{font:400 15px var(--serif)}
+.bureau-seal{width:154px;height:154px;justify-self:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;position:relative;border:1px solid var(--accent);border-radius:50%;color:var(--accent);transform:rotate(9deg)}
+.bureau-seal:before{content:"";position:absolute;inset:7px;border:1px solid var(--accent);border-radius:50%;opacity:.55}
+.bureau-seal strong{font:52px/.9 var(--serif);letter-spacing:-.1em}
+.seal-ring,.seal-bottom{font:6px var(--sans);letter-spacing:.14em}
+.bureau-bottomline{padding:14px 0 0;border-top:1px solid var(--line);font-size:7px}
+.manifesto{display:grid;grid-template-columns:1fr 2fr;gap:10vw;padding:76px max(var(--gutter),calc((100% - 1000px)/2)) 88px;background:var(--panel)}
+.manifesto-label{display:flex;flex-direction:column;gap:9px;color:var(--accent);font:700 8px var(--sans);letter-spacing:.15em}
+.manifesto-label span+span{color:var(--muted);font-weight:500}
+.manifesto-body{max-width:700px}
+.manifesto-quote{margin:0 0 25px;font-size:clamp(29px,4vw,48px);line-height:1.12;letter-spacing:-.045em}
+.manifesto-note{max-width:520px;color:var(--muted);font:12px/2 var(--sans)}
+.manifesto-link{display:inline-block;margin-top:20px}
+body.dark .bureau-seal{color:var(--accent)}
+@media(max-width:760px){
+ .bureau-hero{min-height:0;padding:20px}
+ .bureau-topline{font-size:7px;letter-spacing:.1em}
+ .bureau-grid{grid-template-columns:25px minmax(0,1fr);gap:17px;min-height:0;padding:42px 0 36px}
+ .bureau-rail{grid-row:1;grid-column:1}
+ .bureau-copy{grid-row:1;grid-column:2;padding:15px 0}
+ .bureau-copy h1{font-size:clamp(58px,13vw,92px);margin:32px 0 22px}
+ .bureau-lede{font-size:11px}
+ .bureau-seal{grid-column:2;grid-row:2;width:112px;height:112px;justify-self:start;margin:10px 0 0 2px}
+ .bureau-seal strong{font-size:38px}.seal-ring,.seal-bottom{font-size:5px}
+ .bureau-rule{margin:35px 0 18px}
+ .bureau-meta{grid-template-columns:1fr;gap:14px}
+ .bureau-meta>div{gap:4px}
+ .bureau-bottomline{font-size:6px;letter-spacing:.08em;flex-wrap:wrap}
+ .bureau-bottomline span:last-child{display:none}
+ .manifesto{grid-template-columns:1fr;gap:26px;padding:48px 20px 58px}
+ .manifesto-quote{font-size:34px}
+}
+@media(prefers-reduced-motion:no-preference){.bureau-copy h1{animation:rise-in .75s both}.bureau-seal{animation:seal-in .9s .15s both}@keyframes rise-in{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}@keyframes seal-in{from{opacity:0;transform:rotate(-8deg) scale(.9)}to{opacity:1;transform:rotate(9deg) scale(1)}}}

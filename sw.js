@@ -1,1 +1,37 @@
-const CACHE='book-publishing-static-v3';const BASE='/book-publishing/';const CORE=[BASE,BASE+'index.html',BASE+'books/',BASE+'books/index.html',BASE+'about/',BASE+'about/index.html',BASE+'book/',BASE+'book/index.html',BASE+'read/',BASE+'read/index.html',BASE+'assets/site.css',BASE+'assets/site.js',BASE+'data/books.json',BASE+'manifest.webmanifest',BASE+'favicon.svg'];self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(CORE)).then(()=>self.skipWaiting())));self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('book-publishing-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));self.addEventListener('fetch',event=>{const req=event.request,url=new URL(req.url);if(req.method!=='GET'||url.origin!==location.origin||!url.pathname.startsWith(BASE))return;event.respondWith(caches.match(req).then(cached=>{const network=fetch(req).then(response=>{if(response.ok){const copy=response.clone();caches.open(CACHE).then(cache=>cache.put(req,copy))}return response});return cached||network.catch(()=>caches.match(BASE+'index.html'))}))});
+const CACHE='book-publishing-static-v4';
+const BASE='/book-publishing/';
+const CORE=[
+  BASE,BASE+'index.html',BASE+'books/',BASE+'books/index.html',
+  BASE+'about/',BASE+'about/index.html',BASE+'book/',BASE+'book/index.html',
+  BASE+'read/',BASE+'read/index.html',BASE+'assets/site.css',BASE+'assets/site.js',
+  BASE+'data/books.json',BASE+'data/chapters/architecture-of-power.json',
+  BASE+'manifest.webmanifest',BASE+'favicon.svg'
+];
+self.addEventListener('install',event=>event.waitUntil(
+  caches.open(CACHE).then(cache=>cache.addAll(CORE)).then(()=>self.skipWaiting())
+));
+self.addEventListener('activate',event=>event.waitUntil(
+  caches.keys()
+    .then(keys=>Promise.all(keys.filter(k=>k.startsWith('book-publishing-')&&k!==CACHE).map(k=>caches.delete(k))))
+    .then(()=>self.clients.claim())
+));
+self.addEventListener('fetch',event=>{
+  const req=event.request,url=new URL(req.url);
+  if(req.method!=='GET'||url.origin!==location.origin||!url.pathname.startsWith(BASE))return;
+  event.respondWith((async()=>{
+    const cache=await caches.open(CACHE);
+    try{
+      const response=await fetch(req);
+      if(response.ok) await cache.put(req,response.clone());
+      return response;
+    }catch(error){
+      const cached=await cache.match(req);
+      if(cached)return cached;
+      if(req.mode==='navigate'){
+        const shell=await cache.match(BASE+'index.html');
+        if(shell)return shell;
+      }
+      return new Response('This page is not available offline.',{status:503,headers:{'Content-Type':'text/plain'}});
+    }
+  })());
+});

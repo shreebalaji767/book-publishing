@@ -46,4 +46,5 @@ function initMotion(){
   });
  }
 }
-\n(async()=>{document.querySelectorAll('[data-year]').forEach(e=>e.textContent=new Date().getFullYear());initTheme();initMotion();const published=await loadBooks();const page=document.body.dataset.page;if(page==='home')renderHome(published);if(page==='books')renderCatalogue(published);if(page==='book')renderBook(published);if(page==='reader')renderReader(published);if('serviceWorker'in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register(url('sw.js')).catch(()=>{}))}})();
+
+(async()=>{document.querySelectorAll('[data-year]').forEach(e=>e.textContent=new Date().getFullYear());initTheme();initMotion();const published=await loadBooks();const page=document.body.dataset.page;if(page==='home')renderHome(published);if(page==='books')renderCatalogue(published);if(page==='book')renderBook(published);if(page==='reader')renderReader(published);if('serviceWorker'in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register(url('sw.js')).catch(()=>{}))}})();

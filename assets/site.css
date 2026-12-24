@@ -621,3 +621,85 @@ main{min-width:0}
 @media(prefers-reduced-motion:reduce){
  .install-app{transition:none}
 }
+
+
+/* ASTERFOLD RESPONSIVE FINISH — consistent logo, touch targets, and viewport-safe layouts */
+.brand{display:inline-flex;align-items:center;gap:10px;min-width:0;flex:0 1 auto;white-space:nowrap}
+.brand-mark{display:block;width:38px;height:38px;flex:0 0 38px;object-fit:contain;border-radius:10px;box-shadow:2px 2px 0 #e7eee8}
+.brand-name{font:800 11px/1.15 var(--sans);letter-spacing:.14em;color:var(--ink)}
+.brand-office{display:inline-block;margin:0 0 0 2px;padding:0 0 0 11px;border-left:1px solid var(--accent);font:500 8px/1.3 var(--sans);letter-spacing:.09em;color:var(--accent)}
+.header nav{gap:clamp(7px,1.25vw,18px)}
+.header nav a{min-height:36px;display:inline-flex;align-items:center;justify-content:center;padding:8px 11px;border-radius:3px}
+.header .theme{flex:0 0 36px}
+.install-app{min-height:38px;padding:0 13px;border-radius:3px;font-size:9px;letter-spacing:.08em}
+@media(min-width:1200px){
+ .bureau-hero{min-height:min(760px,calc(100svh - 74px))}
+ .bureau-grid{min-height:590px}
+}
+@media(max-width:900px){
+ .header{padding-left:clamp(18px,3vw,30px);padding-right:clamp(18px,3vw,30px)}
+ .brand-office{font-size:7px;letter-spacing:.06em}
+ .header nav{gap:6px}
+ .header nav a{padding-inline:8px}
+ .bureau-grid{grid-template-columns:34px minmax(0,1fr) 112px;gap:18px}
+ .bureau-copy h1{font-size:clamp(56px,8.5vw,90px)}
+ .bureau-seal{width:108px;height:108px}
+ .reader-content{max-width:100%}
+}
+@media(max-width:680px){
+ .header{position:sticky;top:0;display:flex;flex-wrap:wrap;align-items:center;gap:9px;padding:9px 16px}
+ .brand{gap:8px;max-width:100%}
+ .brand-mark{width:34px;height:34px;flex-basis:34px;border-radius:9px}
+ .brand-name{font-size:10px;letter-spacing:.1em}
+ .brand-office{font-size:7px;padding-left:8px}
+ .header nav{width:100%;display:flex;flex-wrap:wrap;justify-content:flex-start;align-items:center;gap:6px}
+ .header nav a{min-height:34px;padding:7px 9px;font-size:9px}
+ .header nav .install-app{margin-left:auto;min-height:36px;padding:0 11px}
+ .header nav .theme{width:34px;height:34px;flex-basis:34px}
+ .bureau-hero{min-height:0}
+ .bureau-grid{display:block;min-height:0;padding:32px 0 24px}
+ .bureau-copy{padding:12px 0 0}
+ .bureau-copy h1{max-width:100%;font-size:clamp(48px,12.5vw,78px);line-height:.9}
+ .bureau-seal{top:26px;right:0;width:66px;height:66px}
+ .bureau-seal strong{font-size:22px}
+ .seal-ring,.seal-bottom{font-size:5px}
+ .bureau-kicker{max-width:calc(100% - 76px);font-size:8px}
+ .bureau-lede{max-width:58ch;font-size:12px}
+ .bureau-meta{grid-template-columns:1fr;gap:9px}
+ .manifesto{grid-template-columns:1fr;gap:18px}
+ .page-hero h1{font-size:clamp(42px,10vw,68px)}
+ .detail-layout{padding:24px 18px}
+ .reader{padding:12px 14px 48px}
+ .reader-content{padding:18px;font-size:clamp(16px,4.2vw,18px);line-height:1.8}
+ .reader-tools .right{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .footer{align-items:flex-start}
+}
+@media(max-width:420px){
+ .brand-office{display:none}
+ .brand-name{font-size:10px}
+ .header nav{gap:5px}
+ .header nav a{padding:7px 8px}
+ .header nav .install-app{font-size:8px;padding:0 9px}
+ .bureau-copy h1{font-size:clamp(43px,12vw,58px)}
+ .bureau-actions{gap:14px}
+ .book-grid{grid-template-columns:1fr}
+ .catalogue-tools{grid-template-columns:minmax(0,1fr)}
+ .reader-nav{display:grid;grid-template-columns:1fr 1fr;row-gap:14px}
+ .reader-nav a:last-child{text-align:right}
+}
+@media(max-width:340px){
+ .brand-mark{width:30px;height:30px;flex-basis:30px}
+ .brand-name{font-size:9px}
+ .header nav a{font-size:8px;padding-inline:6px}
+ .header nav .install-app{font-size:7px;padding-inline:7px}
+ .bureau-bottomline{font-size:6px}
+}
+@media(orientation:landscape) and (max-height:520px) and (max-width:900px){
+ .bureau-hero{min-height:0}
+ .bureau-grid{min-height:0;padding:22px 0}
+ .bureau-copy h1{margin:18px 0;font-size:clamp(42px,8vw,66px)}
+ .hero-stamp{top:15px}
+}
+@media(prefers-reduced-motion:reduce){
+ .brand-mark,.install-app{transition:none!important;animation:none!important}
+}

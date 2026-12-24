@@ -773,3 +773,162 @@ body.dark .loading,body.dark .empty{color:var(--muted)}
 body.dark hr,body.dark .divider{border-color:var(--line)}
 body.dark :focus-visible{outline-color:var(--gold)}
 @media(prefers-reduced-motion:reduce){body.dark *{scroll-behavior:auto}}
+
+
+/* DARK MODE LEGIBILITY PATCH — override legacy light-only component colors */
+body.dark,
+body.dark main,
+body.dark .home-main{color:var(--ink)}
+body.dark .header,
+body.dark .footer,
+body.dark .bureau-hero,
+body.dark .section,
+body.dark .reader,
+body.dark .prose,
+body.dark .contents,
+body.dark .detail-layout,
+body.dark .page-hero,
+body.dark .book-editorial,
+body.dark .reader-title,
+body.dark .reader-tools,
+body.dark .reader-nav{
+ background-color:var(--surface)!important;
+ color:var(--ink)!important;
+ border-color:var(--line);
+}
+body.dark .manifesto{background:var(--panel)!important;color:var(--ink)!important;border-color:var(--line)}
+body.dark .bureau-meta>div,
+body.dark .empty{
+ background:var(--panel)!important;
+ border-color:var(--line)!important;
+ color:var(--ink)!important;
+ box-shadow:0 5px 16px rgba(0,0,0,.18);
+}
+body.dark .bureau-meta>div:nth-child(2),
+body.dark .bureau-meta>div:nth-child(3){background:var(--panel)!important}
+body.dark .bureau-copy h1,
+body.dark .bureau-copy h1 em,
+body.dark .manifesto-quote,
+body.dark .manifesto-quote em,
+body.dark .page-hero h1,
+body.dark .page-hero h1 em,
+body.dark .section-head h2,
+body.dark .contents h2,
+body.dark .detail-copy h1,
+body.dark .book-editorial h2,
+body.dark .prose h2,
+body.dark .reader-title h1,
+body.dark .reader-content h1,
+body.dark .reader-content h2,
+body.dark .reader-content h3,
+body.dark .empty h3,
+body.dark .bureau-meta strong,
+body.dark .book-card h3{
+ color:var(--ink)!important;
+}
+body.dark .bureau-lede,
+body.dark .manifesto-note,
+body.dark .manifesto-label span+span,
+body.dark .page-hero>p:last-child,
+body.dark .description,
+body.dark .book-editorial,
+body.dark .prose,
+body.dark .meta,
+body.dark .meta-label,
+body.dark .bureau-topline,
+body.dark .bureau-bottomline,
+body.dark .bureau-rail,
+body.dark .footer,
+body.dark .book-card .author,
+body.dark .empty p{
+ color:var(--muted)!important;
+}
+body.dark .bureau-kicker{
+ background:#30443D!important;
+ border-color:#587566!important;
+ color:#D5E7D8!important;
+}
+body.dark .text-link,
+body.dark .manifesto-link,
+body.dark .reader-nav,
+body.dark .chapter-list a:hover{
+ background:var(--panel)!important;
+ color:var(--gold)!important;
+ border-color:var(--line)!important;
+}
+body.dark nav a,
+body.dark nav a:nth-child(2),
+body.dark nav a:nth-child(3){
+ background:var(--panel)!important;
+ color:var(--ink)!important;
+}
+body.dark nav a:hover,
+body.dark nav a.active{
+ background:var(--accent)!important;
+ color:#172629!important;
+}
+body.dark .theme{
+ background:var(--panel)!important;
+ color:var(--gold)!important;
+ border-color:var(--line)!important;
+ box-shadow:2px 2px 0 rgba(0,0,0,.25);
+}
+body.dark .book-card,
+body.dark .book-card:nth-child(even),
+body.dark .book-card:nth-child(3n){
+ background:var(--panel)!important;
+ border-color:var(--line)!important;
+ color:var(--ink)!important;
+}
+body.dark .book-card:hover{background:#30484A!important;border-color:var(--accent)!important}
+body.dark .genre{
+ background:#30443D!important;
+ color:var(--gold)!important;
+ border-color:#587566!important;
+}
+body.dark .search,
+body.dark select,
+body.dark input,
+body.dark textarea,
+body.dark .reader-tools button{
+ background:var(--surface)!important;
+ color:var(--ink)!important;
+ border-color:var(--line)!important;
+}
+body.dark .reader-content{
+ background:#1C2C2F!important;
+ color:#F6F1E8!important;
+ border-color:var(--line)!important;
+}
+body.dark .reader-content p,
+body.dark .reader-content li,
+body.dark .reader-content blockquote,
+body.dark .reader-content strong,
+body.dark .reader-content em{color:inherit}
+body.dark .reader-content a,
+body.dark .prose a{color:var(--gold)!important}
+body.dark .chapter-list li{border-color:var(--line)!important}
+body.dark .chapter-list a{color:var(--ink)!important}
+body.dark .chapter-num,
+body.dark .chapter-arrow,
+body.dark .subtitle,
+body.dark .eyebrow,
+body.dark .empty-mark{color:var(--accent)!important}
+body.dark .hero-stamp,
+body.dark .bureau-seal{background:var(--panel)!important;color:var(--gold)!important;border-color:var(--gold)!important}
+body.dark .bureau-seal strong{color:var(--ink)!important}
+body.dark .reader-nav a{color:var(--gold)!important}
+body.dark .button,
+body.dark .install-app{background:var(--accent)!important;color:#172629!important;border-color:var(--accent)!important}
+body.dark .dark-button,
+body.dark .install-app.install-ready{background:var(--gold)!important;color:#172629!important;border-color:var(--gold)!important}
+body.dark .toast{background:var(--gold)!important;color:#172629!important}
+body.dark .search input::placeholder,
+body.dark input::placeholder,
+body.dark textarea::placeholder{color:#AFC5B5!important;opacity:1}
+body.dark .bureau-rule{background:linear-gradient(90deg,var(--accent),var(--gold),var(--sage))!important}
+body.dark .header{background:rgba(23,38,41,.96)!important}
+@media(max-width:760px){
+ body.dark .bureau-hero{background:var(--surface)!important}
+ body.dark .manifesto{background:var(--panel)!important}
+}

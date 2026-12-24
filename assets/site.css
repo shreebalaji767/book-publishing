@@ -509,3 +509,32 @@ body.dark .header{background:rgba(41,54,56,.92)}
  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
  .motion-reveal{opacity:1;transform:none}
 }
+
+
+/* MOTION UPDATE — responsive micro-interactions and page choreography */
+@media(prefers-reduced-motion:no-preference){
+ .header nav a{transition:transform 260ms var(--ease-editorial),background 260ms,color 260ms}
+ .header nav a:hover{transform:translateY(-3px) rotate(-1deg)}
+ .bureau-topline span:last-child,.bureau-bottomline span:last-child{transition:letter-spacing 350ms ease}
+ .bureau-hero:hover .bureau-topline span:last-child{letter-spacing:.22em}
+ .bureau-seal:after{content:"";position:absolute;inset:-8px;border:1px dashed var(--accent);border-radius:50%;opacity:0;transform:scale(.88);transition:opacity 450ms,transform 650ms var(--ease-editorial)}
+ .bureau-seal:hover:after{opacity:.55;transform:scale(1);animation:seal-orbit 12s linear infinite}
+ .chapter-list li{opacity:0;transform:translateX(-10px);animation:chapter-arrive 500ms var(--ease-editorial) both}
+ .chapter-list li:nth-child(2){animation-delay:45ms}.chapter-list li:nth-child(3){animation-delay:90ms}
+ .chapter-list li:nth-child(4){animation-delay:135ms}.chapter-list li:nth-child(5){animation-delay:180ms}
+ .chapter-list li:nth-child(n+6){animation-delay:220ms}
+ .chapter-list a:hover .chapter-arrow{display:inline-block;animation:arrow-nudge 500ms var(--ease-editorial) infinite alternate}
+ .reader-tools button:active,.button:active{transform:translateY(1px) scale(.98)}
+ .reader-content p{animation:paragraph-arrive 520ms var(--ease-editorial) both}
+ .reader-content p:nth-child(2){animation-delay:35ms}.reader-content p:nth-child(3){animation-delay:70ms}
+ .reader-content p:nth-child(4){animation-delay:105ms}
+ .empty-mark{display:inline-block;animation:mark-turn 8s linear infinite}
+}
+@keyframes seal-orbit{to{transform:rotate(360deg)}}
+@keyframes chapter-arrive{to{opacity:1;transform:translateX(0)}}
+@keyframes arrow-nudge{to{transform:translate(3px,-2px)}}
+@keyframes paragraph-arrive{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+@keyframes mark-turn{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){
+ .chapter-list li,.reader-content p{opacity:1;transform:none;animation:none}
+}

@@ -6,12 +6,33 @@
     "subtitle": "A place for your next story",
     "author": "Your Name",
     "description": "Your catalogue is ready. Add your own book details and chapters to begin publishing.",
-    "genres": ["Fiction"],
+    "genres": [
+      "Fiction"
+    ],
     "status": "draft",
     "published": false,
     "featured": false,
     "cover": "",
     "language": "English",
     "chapterFile": "sample-book.json"
+  },
+  {
+    "id": "architecture-of-power",
+    "slug": "architecture-of-power",
+    "title": "The Architecture of Power",
+    "subtitle": "48 Principles of Influence, Strategy, and Human Nature",
+    "author": "Asterfold Press",
+    "description": "An examination of influence, ambition, reputation, strategy, institutions, and the human desire for recognition.",
+    "genres": [
+      "Psychology",
+      "Strategy",
+      "Nonfiction"
+    ],
+    "status": "Complete",
+    "published": true,
+    "featured": true,
+    "cover": "",
+    "language": "English",
+    "chapterFile": "architecture-of-power.json"
   }
 ]

@@ -538,3 +538,86 @@ body.dark .header{background:rgba(41,54,56,.92)}
 @media(prefers-reduced-motion:reduce){
  .chapter-list li,.reader-content p{opacity:1;transform:none;animation:none}
 }
+
+
+/* RESPONSIVE SYSTEM + PWA INSTALL CONTROL */
+.install-app{display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:0 13px;border:1px solid var(--accent);border-radius:2px;background:var(--accent);color:#fffdf8;font:700 9px/1 var(--sans);letter-spacing:.075em;white-space:nowrap;cursor:pointer;transition:transform .2s,box-shadow .2s,background .2s}
+.install-app:hover{transform:translateY(-2px);box-shadow:3px 4px 0 rgba(38,54,59,.16)}
+.install-app.install-ready{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.install-app[hidden]{display:none!important}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+img,svg,video,canvas{max-width:100%;height:auto}
+main{min-width:0}
+.header{gap:16px;min-width:0}
+.header nav{min-width:0;flex-wrap:wrap;justify-content:flex-end}
+.bureau-grid,.bureau-copy,.bureau-rail,.reader,.reader-content,.detail-page,.catalogue{min-width:0}
+.reader-content{overflow-wrap:anywhere}
+.reader-content pre,.reader-content table{max-width:100%;overflow-x:auto}
+.reader-content pre{white-space:pre-wrap}
+.reader-nav{gap:14px}
+.reader-nav a{min-width:0;overflow-wrap:anywhere}
+@media(max-width:900px){
+ .bureau-grid{grid-template-columns:42px minmax(0,1fr) 130px;gap:22px}
+ .bureau-copy{min-width:0}
+ .bureau-seal{width:116px;height:116px}
+ .book-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .section,.detail-page{padding-left:6vw;padding-right:6vw}
+}
+@media(max-width:680px){
+ .header{height:auto;min-height:64px;padding:11px 4vw;align-items:center;flex-wrap:wrap}
+ .brand{font-size:10px;letter-spacing:.1em}
+ .header nav{width:100%;justify-content:flex-start;gap:10px}
+ .header nav a{padding:8px 2px}
+ .theme{flex:0 0 34px}
+ .install-app{min-height:36px;padding:0 10px;font-size:8px}
+ .bureau-hero{padding-left:6vw;padding-right:6vw}
+ .bureau-grid{grid-template-columns:minmax(0,1fr);gap:20px}
+ .bureau-rail{display:none}
+ .bureau-copy{grid-row:1}
+ .bureau-seal{position:absolute;top:70px;right:7vw;width:76px;height:76px;opacity:.88}
+ .bureau-seal strong{font-size:25px}
+ .bureau-copy h1{max-width:90%;font-size:clamp(45px,12vw,76px)}
+ .bureau-lede{max-width:42ch}
+ .bureau-actions{align-items:flex-start}
+ .bureau-meta{grid-template-columns:1fr;gap:10px}
+ .bureau-bottomline{gap:8px;flex-wrap:wrap}
+ .manifesto{grid-template-columns:1fr;gap:20px;padding:44px 6vw}
+ .manifesto-body{min-width:0}
+ .page-hero{padding-left:6vw;padding-right:6vw}
+ .catalogue-tools{display:grid;grid-template-columns:1fr}
+ .search,.catalogue-tools select{width:100%;min-width:0}
+ .book-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .book-card{min-width:0;overflow-wrap:anywhere}
+ .book-card h3{font-size:clamp(16px,4.5vw,20px)}
+ .detail-layout{padding:26px 6vw}
+ .reader{padding:16px 4vw 54px}
+ .reader-tools{gap:12px}
+ .reader-tools .right{width:100%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+ .reader-tools .right button{min-width:0;padding:9px 4px;font-size:8px}
+ .reader-title{padding:38px 4vw 24px}
+ .reader-content{font-size:clamp(16px,4.5vw,19px);line-height:1.85}
+ .reader-nav{font-size:8px;gap:8px}
+ .footer{padding:20px 6vw;flex-wrap:wrap}
+}
+@media(max-width:390px){
+ .brand{font-size:9px}
+ .header nav{gap:8px}
+ .header nav a{font-size:9px}
+ .book-grid{grid-template-columns:1fr}
+ .book-card{min-height:145px}
+ .bureau-copy h1{font-size:clamp(42px,12vw,58px)}
+ .bureau-seal{width:62px;height:62px}
+ .bureau-seal strong{font-size:20px}
+ .reader-tools .right{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .reader-nav{flex-wrap:wrap}
+}
+@media(min-width:681px) and (max-width:1024px){
+ .bureau-hero{padding-left:7vw;padding-right:7vw}
+ .bureau-copy h1{font-size:clamp(58px,8vw,88px)}
+}
+@media(hover:none){
+ .book-card:hover,.button:hover,.install-app:hover{transform:none;box-shadow:none}
+}
+@media(prefers-reduced-motion:reduce){
+ .install-app{transition:none}
+}

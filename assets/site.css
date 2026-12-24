@@ -703,3 +703,8 @@ main{min-width:0}
 @media(prefers-reduced-motion:reduce){
  .brand-mark,.install-app{transition:none!important;animation:none!important}
 }
+
+/* Reset legacy wordmark span styling after introducing the emblem */
+.brand-name{margin:0;padding:0;border:0;font:800 11px/1.15 var(--sans);letter-spacing:.14em;color:var(--ink)}
+@media(max-width:680px){.brand-name{font-size:10px;letter-spacing:.1em}}
+@media(max-width:420px){.brand-name{font-size:10px}}

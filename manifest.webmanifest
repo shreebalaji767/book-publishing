@@ -14,10 +14,16 @@
   "description": "Independent stories. Thoughtfully published.",
   "icons": [
     {
-      "src": "/book-publishing/favicon.svg",
+      "src": "/book-publishing/assets/asterfold-mark.svg",
       "sizes": "any",
       "type": "image/svg+xml",
-      "purpose": "any maskable"
+      "purpose": "any"
+    },
+    {
+      "src": "/book-publishing/assets/asterfold-mark.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
     }
   ]
 }

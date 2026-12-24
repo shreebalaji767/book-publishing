@@ -5,7 +5,7 @@ const CORE=[
   BASE+'about/',BASE+'about/index.html',BASE+'book/',BASE+'book/index.html',
   BASE+'read/',BASE+'read/index.html',BASE+'assets/site.css',BASE+'assets/site.js',
   BASE+'data/books.json',BASE+'data/chapters/architecture-of-power.json',
-  BASE+'manifest.webmanifest',BASE+'favicon.svg'
+  BASE+'manifest.webmanifest',BASE+'favicon.svg',BASE+'assets/asterfold-mark.svg'
 ];
 self.addEventListener('install',event=>event.waitUntil(
   caches.open(CACHE).then(cache=>cache.addAll(CORE)).then(()=>self.skipWaiting())

@@ -9,8 +9,8 @@
     "minimal-ui"
   ],
   "orientation": "any",
-  "background_color": "#f6f1e8",
-  "theme_color": "#26363b",
+  "background_color": "#f5f4f0",
+  "theme_color": "#f5f4f0",
   "description": "Independent stories. Thoughtfully published.",
   "icons": [
     {

@@ -1397,3 +1397,23 @@ body[data-page="books"] .catalogue .book-card .author{
   body[data-page="books"] .catalogue .book-card{height:150px;padding:11px}
   body[data-page="books"] .catalogue .book-card h3{font-size:15px}
 }
+
+
+/* COMPLETE BOOK PACKAGE — copyright, disclaimer, acknowledgements and publisher matter */
+.publication-section{scroll-margin-top:90px}
+.publication-section .eyebrow,.contents>.eyebrow{margin:0 0 12px}
+.publication-section h2{margin-bottom:18px}
+.publication-section p:last-child{margin-bottom:0}
+.contents-intro{max-width:620px;margin:-8px 0 30px;color:var(--muted);font:12px/1.8 var(--sans)}
+.toc-groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 42px}
+.toc-group{min-width:0}
+.toc-group h3{margin:0;padding:0 0 12px;border-bottom:1px solid var(--accent);color:var(--accent);font:700 10px var(--sans);letter-spacing:.13em}
+.toc-group .chapter-list{margin:0}
+.toc-group .chapter-list li:first-child{border-top:0}
+.toc-group .chapter-list a{gap:12px;padding:13px 6px;font-size:13px;line-height:1.45}
+.toc-group .chapter-num{min-width:22px}
+.toc-group .chapter-arrow{flex:none}
+@media(max-width:760px){
+ .toc-groups{grid-template-columns:1fr;gap:24px}
+ .toc-group .chapter-list a{padding:14px 5px}
+}

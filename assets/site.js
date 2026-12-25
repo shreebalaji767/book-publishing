@@ -78,9 +78,11 @@ function renderBook(published){
   }
   if(book.tableOfContents&&book.tableOfContents.length){
    list.className='toc-groups';
+   let tocPosition=0;
+   const normalizeTitle=value=>String(value||'').normalize('NFKC').replace(/[’‘]/g,"'").replace(/[“”]/g,'"').replace(/^(?:chapter\s+\d+|introduction|conclusion|epilogue)\s*(?:—|-|:)\s*/i,'').replace(/[^\p{L}\p{N}]+/gu,' ').trim().toLowerCase();
    list.innerHTML=book.tableOfContents.map(g=>'<section class="toc-group"><h3>'+esc(g.label)+'</h3><ul class="chapter-list">'+g.items.map(item=>{
-    const normalizeTitle=value=>String(value||'').normalize('NFKD').replace(/[’‘]/g,"'").replace(/[“”]/g,'"').replace(/^(?:chapter\s+\d+|introduction|conclusion|epilogue)\s*(?:—|-|:)\s*/i,'').replace(/[^\p{L}\p{N}]+/gu,' ').trim().toLowerCase();
-    const chapter=chapters.find(c=>normalizeTitle(c.title)===normalizeTitle(item.title));
+    const chapter=chapters.find(c=>normalizeTitle(c.title)===normalizeTitle(item.title))||chapters[tocPosition];
+    tocPosition++;
     const label='<span class="chapter-num">'+esc(item.number)+'</span><span>'+esc(item.title)+'</span>';
     return '<li>'+(chapter?'<a href="'+url('read/?book='+encodeURIComponent(book.slug)+'&chapter='+chapter.number)+'">'+label+'<span class="chapter-arrow">↗</span></a>':'<span class="chapter-unavailable">'+label+'</span>')+'</li>';
    }).join('')+'</ul></section>').join('');

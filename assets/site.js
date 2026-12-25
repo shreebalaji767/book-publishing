@@ -21,18 +21,25 @@ function renderBook(published){
  const paragraphs=items=>(items||[]).map(p=>'<p>'+esc(p)+'</p>').join('');
  const editorial=(id,title,items)=>items&&items.length?'<section class="book-editorial publication-section" id="'+id+'"><p class="eyebrow">PUBLICATION MATTER</p><h2>'+esc(title)+'</h2>'+paragraphs(items)+'</section>':'';
  host.innerHTML=
-  '<div class="detail-layout"><div class="detail-copy"><p class="eyebrow">'+esc((book.genres||[]).join(' · '))+'</p><h1>'+esc(book.title)+'</h1><p class="subtitle">'+esc(book.subtitle||'')+'</p><p class="muted">By '+esc(book.author)+'</p><p class="description">'+esc(book.description)+'</p><div class="meta"><span>'+esc(book.language||'English')+'</span><span>'+esc(book.status||'Ongoing')+'</span><span>48 principles · 8 parts</span></div></div></div>'+
+  '<div class="detail-layout"><div class="detail-copy"><p class="eyebrow">'+esc((book.genres||[]).join(' · '))+'</p><h1>'+esc(book.title)+'</h1><p class="subtitle">'+esc(book.subtitle||'')+'</p><p class="muted">By '+esc(book.author)+'</p><p class="description">'+esc(book.description)+'</p><div class="meta"><span>'+esc(book.language||'English')+'</span><span>'+esc(book.status||'Ongoing')+'</span><span>'+esc(book.structureLabel||'')+'</span></div></div></div>'+
   editorial('copyright','Copyright & Publication',book.copyrightPage)+
   editorial('disclaimer','Disclaimer',book.disclaimer)+
   editorial('synopsis','Synopsis',book.synopsis)+
   editorial('authors-note',"Author's Note",book.authorsNote)+
   editorial('acknowledgements','Acknowledgements',book.acknowledgements)+
-  '<div class="contents" id="table-of-contents"><p class="eyebrow">THE COMPLETE MANUSCRIPT</p><h2>Table of Contents</h2><p class="contents-intro">Introduction, all forty-eight laws across eight parts, and the concluding epilogue.</p><div id="contents-list" class="loading">Loading chapters…</div></div>'+
+  '<div class="contents" id="table-of-contents"><p class="eyebrow">THE COMPLETE MANUSCRIPT</p><h2>Table of Contents</h2><p class="contents-intro">'+esc(book.contentsDescription||'The complete contents are listed below.')+'</p><div id="contents-list" class="loading">Loading chapters…</div></div>'+
   editorial('about-the-publisher','About Asterfold Press',book.aboutPublisher);
  loadChapterFile(book).then(data=>{
   const chapters=(data.chapters||[]).filter(c=>c.published===true).sort((a,b)=>a.number-b.number);
   const list=$('#contents-list');
-  if(!chapters.length){list.className='empty';list.innerHTML='<p>Chapters will appear here when they are published.</p>';return}
+  if(!chapters.length){
+   if(book.tableOfContents&&book.tableOfContents.length){
+    list.className='toc-groups';
+    list.innerHTML=book.tableOfContents.map(g=>'<section class="toc-group"><h3>'+esc(g.label)+'</h3><ul class="chapter-list">'+g.items.map(item=>'<li><span class="chapter-num">'+esc(item.number)+'</span><span>'+esc(item.title)+'</span></li>').join('')+'</ul></section>').join('');
+    return;
+   }
+   list.className='empty';list.innerHTML='<p>Chapters will appear here when they are published.</p>';return
+  }
   const groups=[];
   chapters.forEach(c=>{
    const match=String(c.content||'').match(/^#\s*\*{0,2}PART\s+([IVX]+)\s*[—-]\s*([^*\n]+)\*{0,2}/im);

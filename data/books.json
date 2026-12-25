@@ -334,8 +334,8 @@
     "featured": false,
     "language": "English",
     "chapterFile": "my-dad-wasnt-rich-enough.json",
-    "structureLabel": "28 chapters · 6 parts",
-    "contentsDescription": "28 satirical chapters across six parts. The contents are visible now; chapter text will appear as it is published.",
+    "structureLabel": "28 chapters · 6 parts · conclusion & epilogue",
+    "contentsDescription": "28 satirical chapters across six parts, followed by a conclusion and epilogue.",
     "copyrightPage": [
       "Copyright © 2026 Asterfold Press. All rights reserved.",
       "My Dad Wasn't Rich Enough: How to Become Rich by Reading About Rich People Without Actually Learning How.",
@@ -519,6 +519,19 @@
           {
             "number": "28",
             "title": "Thank You for Buying My Book. That Was Your First Investment."
+          }
+        ]
+      },
+      {
+        "label": "CONCLUSION & EPILOGUE",
+        "items": [
+          {
+            "number": "29",
+            "title": "Conclusion: The Difference Between Knowing About Money and Understanding It"
+          },
+          {
+            "number": "30",
+            "title": "Epilogue: My Father Still Has a Job"
           }
         ]
       }

@@ -25,6 +25,23 @@ function renderHome(){
  });
 }
 
+
+function initSiteQuote(){
+ if(document.body.dataset.page==='home')return;
+ const header=$('.header');
+ if(!header||$('.site-quote'))return;
+ const strip=document.createElement('aside');
+ strip.className='site-quote';
+ strip.setAttribute('aria-label','Asterfold parody quote');
+ strip.innerHTML='<span class="site-quote-label">A SMALL OBSERVATION</span><blockquote class="site-quote-text"></blockquote><button type="button" class="site-quote-next">ANOTHER THOUGHT ↗</button>';
+ header.insertAdjacentElement('afterend',strip);
+ const quote=strip.querySelector('.site-quote-text'),button=strip.querySelector('.site-quote-next');
+ let current=(Math.floor(Math.random()*parodyQuotes.length));
+ const show=()=>{quote.textContent='“'+parodyQuotes[current]+'”'};
+ show();
+ button.addEventListener('click',()=>{current=(current+1)%parodyQuotes.length;show()});
+}
+
 function renderCatalogue(published){const target=$('#book-results');if(!target)return;const search=$('#book-search'),filter=$('#genre-filter');const genres=[...new Set(published.flatMap(b=>b.genres||[]))].sort();filter.innerHTML='<option value="">All genres</option>'+genres.map(g=>'<option value="'+esc(g)+'">'+esc(g)+'</option>').join('');const draw=()=>{const q=search.value.trim().toLowerCase(),g=filter.value;const found=published.filter(b=>(!g||(b.genres||[]).includes(g))&&[b.title,b.author,b.description,...(b.genres||[])].join(' ').toLowerCase().includes(q));target.innerHTML=found.map(card).join('');revealCards(target);$('#catalogue-empty').classList.toggle('hidden',found.length>0);$('#catalogue-waiting').classList.toggle('hidden',published.length>0)};search.addEventListener('input',draw);filter.addEventListener('change',draw);draw()}
 async function loadChapterFile(book){const file=book.chapterFile||book.slug+'.json';const r=await fetch(url('data/chapters/'+file));if(!r.ok)throw Error('Chapter file not found');return r.json()}
 function renderBook(published){
@@ -234,7 +251,7 @@ function initInstall(){
  });
 }
 
-(async()=>{document.querySelectorAll('[data-year]').forEach(e=>e.textContent=new Date().getFullYear());initTheme();initMotion();initInstall();const page=document.body.dataset.page;if(page==='home')renderHome();const published=page==='home'?[]:await loadBooks();if(page==='books')renderCatalogue(published);if(page==='book')renderBook(published);if(page==='reader')renderReader(published);if('serviceWorker'in navigator){
+(async()=>{document.querySelectorAll('[data-year]').forEach(e=>e.textContent=new Date().getFullYear());initTheme();initMotion();initInstall();initSiteQuote();const page=document.body.dataset.page;if(page==='home')renderHome();const published=page==='home'?[]:await loadBooks();if(page==='books')renderCatalogue(published);if(page==='book')renderBook(published);if(page==='reader')renderReader(published);if('serviceWorker'in navigator){
 let hadController=!!navigator.serviceWorker.controller;
 let refreshing=false;
 navigator.serviceWorker.addEventListener('controllerchange',()=>{

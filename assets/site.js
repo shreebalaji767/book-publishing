@@ -14,6 +14,7 @@ function renderBook(published){
  const host=$('#book-detail');if(!host)return;
  const slug=new URLSearchParams(location.search).get('id');
  const book=published.find(b=>b.slug===slug);
+ if(book.slug==='science-of-looking-busy')host.classList.add('book-science-of-looking-busy');
  if(!book){
   host.innerHTML='<div class="empty"><span class="empty-mark">✳</span><h3>That book is not available.</h3><p>It may not have been published yet.</p><a class="under-link" href="'+url('books/')+'">RETURN TO BOOKS ↗</a></div>';
   return;

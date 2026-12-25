@@ -1847,3 +1847,191 @@ body.dark .site-quote{background:var(--panel)}
  .site-quote-text{grid-column:1/-1;grid-row:2;font-size:16px}
  .site-quote-next{grid-column:2;grid-row:1}
 }
+
+
+/* ASTERFOLD — deliberately daft, carefully composed.
+   A handmade noticeboard aesthetic: confident colour, wonky geometry,
+   oversized type, paper textures and tiny moments of visual misbehaviour. */
+:root{
+  --paper:#fff4d8;
+  --surface:#fffdf4;
+  --ink:#25233b;
+  --muted:#71677b;
+  --line:#d9c7b2;
+  --accent:#e34f35;
+  --accent-soft:#ffe0a6;
+  --panel:#dff0df;
+  --sun:#ffd45e;
+  --lilac:#d9c9f3;
+  --blue:#9ed9e8;
+  --green:#38775a;
+  --sans:"Trebuchet MS",Arial,sans-serif;
+  --serif:Georgia,"Times New Roman",serif;
+  --page-gutter:clamp(18px,5vw,64px);
+}
+html{background:var(--paper)}
+body{
+  color:var(--ink);
+  background-color:var(--paper);
+  background-image:radial-gradient(#d9c7b2 1px,transparent 1px),linear-gradient(135deg,rgba(255,212,94,.12),transparent 42%);
+  background-size:19px 19px,100% 100%;
+}
+::selection{background:var(--ink);color:var(--sun)}
+a{ text-decoration-thickness:2px;text-underline-offset:3px}
+.header{
+  min-height:82px;height:auto;padding:14px var(--page-gutter);
+  background:var(--surface);border:0;border-bottom:3px solid var(--ink);
+  box-shadow:0 5px 0 var(--sun);gap:18px;
+}
+.brand{font:1000 16px/1 var(--sans);letter-spacing:-.07em;color:var(--ink)}
+.brand-mark{filter:saturate(1.4)}
+.brand span{border-left:2px solid var(--accent);color:var(--accent);font:900 8px var(--sans);letter-spacing:.12em}
+.header nav{gap:9px}
+.header nav a{
+  padding:10px 14px;border:2px solid var(--ink);border-radius:4px 13px 5px 12px;
+  background:var(--sun);color:var(--ink);font:900 10px var(--sans);
+  box-shadow:3px 3px 0 var(--ink);transition:transform .16s,box-shadow .16s;
+}
+.header nav a:nth-child(2){background:var(--lilac)}
+.header nav a:nth-child(3){background:var(--blue)}
+.header nav a:hover,.header nav a.active{
+  color:var(--ink);background:var(--accent);transform:translate(2px,2px) rotate(-2deg);box-shadow:1px 1px 0 var(--ink)
+}
+.theme,.install-app{
+  min-height:38px;border:2px solid var(--ink);border-radius:50%;background:var(--lilac);
+  color:var(--ink);box-shadow:3px 3px 0 var(--ink);font-weight:900
+}
+.install-app{border-radius:4px 12px 4px 12px;background:var(--blue);padding:0 12px;font:900 8px var(--sans)}
+.eyebrow{color:var(--accent);font-weight:1000;letter-spacing:.14em}
+.button{
+  border:2px solid var(--ink);border-radius:4px 14px 5px 13px;
+  box-shadow:4px 4px 0 var(--ink);font-weight:1000;
+}
+.button:hover{transform:translate(2px,2px) rotate(-1deg);box-shadow:2px 2px 0 var(--ink)}
+.dark-button{background:var(--ink);color:var(--sun);border-color:var(--ink)}
+.dark-button:hover{background:var(--accent);color:white;border-color:var(--ink)}
+/* Hero: intentionally lopsided, like a poster assembled with scissors. */
+.reading-hero,.bureau-hero{
+  background:var(--surface);border:3px solid var(--ink);
+  border-radius:5px 28px 6px 24px;box-shadow:9px 9px 0 var(--lilac);
+}
+.reading-hero{margin:22px auto 30px;width:calc(100% - 2 * var(--page-gutter))}
+.reading-topline,.reading-bottomline,.bureau-topline,.bureau-bottomline{
+  color:var(--muted);font-weight:1000;letter-spacing:.12em
+}
+.reading-hero-copy h1,.bureau-copy h1{
+  color:var(--ink);text-shadow:3px 3px 0 var(--sun);
+}
+.reading-hero-copy h1 em,.bureau-copy h1 em,.page-hero h1 em,
+.reading-note h2 em,.reading-section-head h2 em{color:var(--accent)}
+.reading-live-dot,.live-dot{background:var(--green);box-shadow:0 0 0 4px #cce8d2}
+.reading-desk{
+  background:var(--sun);border:2px solid var(--ink);border-radius:5px 19px 5px 17px;
+  box-shadow:6px 6px 0 var(--blue);transform:rotate(2deg)
+}
+.desk-book{background:var(--accent);color:#fff8e8;box-shadow:8px 9px 0 var(--ink);transform:rotate(-3deg)}
+.desk-book small{color:var(--sun)}
+.desk-stamp{background:var(--lilac);border:2px dashed var(--ink);color:var(--ink)}
+.quote-room,.manifesto,.reading-note,.site-quote{
+  background:var(--panel);border-top:2px dashed var(--green);border-bottom:2px dashed var(--green)
+}
+.quote-room{position:relative}
+.quote-room:after{
+  content:"IMPORTANT-ISH";position:absolute;right:var(--page-gutter);top:15px;
+  padding:7px 10px;background:var(--sun);border:2px solid var(--ink);
+  color:var(--ink);font:1000 7px var(--sans);letter-spacing:.12em;transform:rotate(3deg)
+}
+.quote-main blockquote{color:var(--ink);text-shadow:2px 2px 0 rgba(255,212,94,.8)}
+.quote-controls button,.site-quote-next{padding:9px 12px;border:2px solid var(--ink);border-radius:4px 10px;background:var(--sun);color:var(--ink);box-shadow:3px 3px 0 var(--ink)}
+.quote-controls button:hover,.site-quote-next:hover{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink);text-decoration:none}
+.reading-note-mark{color:var(--accent);transform:rotate(-8deg)}
+/* Interior pages: playful paper panels, not a different design system. */
+.page-hero{
+  margin:20px var(--page-gutter) 0;padding:clamp(38px,6vw,70px);
+  background:var(--sun);border:2px solid var(--ink);border-radius:5px 24px 5px 20px;
+  box-shadow:7px 7px 0 var(--lilac)
+}
+.page-hero h1{color:var(--ink);text-shadow:2px 2px 0 rgba(255,255,255,.65)}
+.page-hero>p:last-child{color:#51485f}
+.section{border-bottom:2px dashed var(--line)}
+.catalogue-tools .search,.catalogue-tools select{
+  border:2px solid var(--ink);border-radius:4px 12px;background:var(--surface);box-shadow:3px 3px 0 var(--blue)
+}
+.book-card{
+  position:relative;background:var(--surface);border:2px solid var(--ink);
+  border-radius:5px 18px 5px 16px;box-shadow:5px 5px 0 var(--blue);
+  transition:transform .18s,box-shadow .18s,background .18s;
+}
+.book-card:nth-child(2n){transform:rotate(.7deg);box-shadow:5px 5px 0 var(--sun)}
+.book-card:nth-child(3n){transform:rotate(-.6deg);box-shadow:5px 5px 0 var(--lilac)}
+.book-card:hover,.book-card:nth-child(2n):hover,.book-card:nth-child(3n):hover{
+  transform:translateY(-5px) rotate(0);background:#fff8e7;border-color:var(--ink);
+  box-shadow:8px 9px 0 var(--accent)
+}
+.genre,.chapter-num{color:var(--accent)}
+.detail-layout{
+  background:var(--sun);border:2px solid var(--ink);border-left:9px solid var(--accent);
+  border-radius:4px 20px 4px 18px;box-shadow:7px 7px 0 var(--lilac)
+}
+.meta span{border:1px dashed var(--ink);background:rgba(255,255,255,.35);border-radius:4px}
+.book-editorial{border-top:2px dashed var(--accent)}
+.contents{
+  padding:clamp(18px,3vw,34px);background:var(--surface);
+  border:2px solid var(--ink);border-radius:5px 20px 5px 18px;box-shadow:7px 7px 0 var(--blue)
+}
+.chapter-list li{border-color:var(--line)}
+.chapter-list a:hover{background:#fff0c9}
+.chapter-arrow{color:var(--accent)}
+/* Reader stays calm enough for long-form reading; decoration lives at the edges. */
+.reader-toolbar{background:var(--sun);border-bottom:2px solid var(--ink)}
+.reader-document{
+  background:var(--surface);border:2px solid var(--ink);
+  border-radius:4px 18px 4px 18px;box-shadow:8px 8px 0 var(--lilac)
+}
+.document-topline,.document-footer{color:var(--accent)}
+.document-heading h1{color:var(--ink)}
+.reader-content{color:#302b3c}
+.reader-content blockquote{border-left:4px solid var(--accent);background:#fff0c9;padding:12px 18px}
+.reader-actions button,.chapter-jump select{
+  border:2px solid var(--ink);border-radius:4px 9px;background:var(--surface);box-shadow:2px 2px 0 var(--ink)
+}
+.reader-bottom{margin-top:20px}
+.reader-nav{border-top:2px dashed var(--accent)}
+.footer{background:var(--ink);color:#f9edcf;border-top:4px solid var(--accent)}
+.toast{border:2px solid var(--sun);border-radius:5px 12px;background:var(--ink);box-shadow:4px 4px 0 var(--accent)}
+body.dark{
+  --paper:#211f31;--surface:#2b293c;--ink:#fff2d2;--muted:#c0b5c8;
+  --line:#59516a;--accent:#ff8067;--accent-soft:#573b48;--panel:#30483f;
+  --sun:#f2c85b;--lilac:#65517e;--blue:#315d70;--green:#9dd6a8;
+  background-color:var(--paper);
+  background-image:radial-gradient(#554a67 1px,transparent 1px);
+}
+body.dark .header{background:var(--surface);border-color:var(--ink);box-shadow:0 5px 0 var(--sun)}
+body.dark .header nav a{color:var(--ink)}
+body.dark .header nav a:hover,body.dark .header nav a.active{background:var(--accent);color:#211f31}
+body.dark .reading-hero,body.dark .bureau-hero,body.dark .book-card,
+body.dark .contents,body.dark .reader-document{background:var(--surface);color:var(--ink)}
+body.dark .reading-hero-copy h1,body.dark .bureau-copy h1,
+body.dark .page-hero h1,body.dark .detail-copy h1{color:var(--ink)}
+body.dark .page-hero{background:#57476f}
+body.dark .page-hero>p:last-child{color:#fff2d2}
+body.dark .detail-layout{background:#574a35}
+body.dark .desk-book{background:var(--accent);color:#211f31}
+body.dark .reader-content{color:#eee6d7}
+body.dark .book-card:hover{background:#3b354e}
+body.dark .footer{background:#171624}
+@media(max-width:760px){
+  .header{align-items:flex-start;flex-direction:column;padding:13px 18px}
+  .header nav{width:100%;justify-content:flex-start;flex-wrap:wrap}
+  .reading-hero{width:calc(100% - 24px);padding:16px}
+  .reading-hero-grid{gap:28px}
+  .reading-hero-copy h1{font-size:clamp(52px,12vw,80px)}
+  .page-hero{margin:14px 12px 0;padding:34px 22px}
+  .quote-room:after{position:static;grid-column:1;justify-self:start;grid-row:1}
+  .quote-side{padding-top:4px}
+  .book-card:nth-child(n){transform:none}
+  .reader-document{box-shadow:4px 4px 0 var(--lilac)}
+}
+@media(prefers-reduced-motion:reduce){
+  .book-card,.header nav a,.button{transition:none}
+}

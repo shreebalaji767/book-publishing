@@ -18,7 +18,7 @@ function renderBook(published){
   host.innerHTML='<div class="empty"><span class="empty-mark">✳</span><h3>That book is not available.</h3><p>It may not have been published yet.</p><a class="under-link" href="'+url('books/')+'">RETURN TO BOOKS ↗</a></div>';
   return;
  }
- if(book.slug==='science-of-looking-busy')host.classList.add('book-science-of-looking-busy');
+
  const paragraphs=items=>(items||[]).map(p=>'<p>'+esc(p)+'</p>').join('');
  const editorial=(id,title,items)=>items&&items.length?'<section class="book-editorial publication-section" id="'+id+'"><p class="eyebrow">PUBLICATION MATTER</p><h2>'+esc(title)+'</h2>'+paragraphs(items)+'</section>':'';
  host.innerHTML=

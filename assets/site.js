@@ -105,4 +105,17 @@ function initInstall(){
  });
 }
 
-(async()=>{document.querySelectorAll('[data-year]').forEach(e=>e.textContent=new Date().getFullYear());initTheme();initMotion();initInstall();const published=await loadBooks();const page=document.body.dataset.page;if(page==='home')renderHome(published);if(page==='books')renderCatalogue(published);if(page==='book')renderBook(published);if(page==='reader')renderReader(published);if('serviceWorker'in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register(url('sw.js')).catch(()=>{}))}})();
+(async()=>{document.querySelectorAll('[data-year]').forEach(e=>e.textContent=new Date().getFullYear());initTheme();initMotion();initInstall();const published=await loadBooks();const page=document.body.dataset.page;if(page==='home')renderHome(published);if(page==='books')renderCatalogue(published);if(page==='book')renderBook(published);if(page==='reader')renderReader(published);if('serviceWorker'in navigator){
+let hadController=!!navigator.serviceWorker.controller;
+let refreshing=false;
+navigator.serviceWorker.addEventListener('controllerchange',()=>{
+ if(hadController&&!refreshing){refreshing=true;location.reload()}
+ hadController=true;
+});
+const register=()=>navigator.serviceWorker.register(url('sw.js'),{updateViaCache:'none'}).then(reg=>{
+ const check=()=>{if(navigator.onLine)reg.update().catch(()=>{})};
+ check();window.addEventListener('online',check);
+ document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')check()});
+}).catch(()=>{});
+if(document.readyState==='complete')register();else window.addEventListener('load',register,{once:true});
+}})();

@@ -1,4 +1,4 @@
-const CACHE='book-publishing-static-v12';
+const CACHE='book-publishing-static-v13';
 const BASE='/book-publishing/';
 const CORE=[
   BASE,BASE+'index.html',BASE+'books/',BASE+'books/index.html',
@@ -8,7 +8,7 @@ const CORE=[
   BASE+'manifest.webmanifest',BASE+'favicon.svg',BASE+'assets/asterfold-mark.svg'
 ];
 self.addEventListener('install',event=>event.waitUntil(
-  caches.open(CACHE).then(cache=>cache.addAll(CORE)).then(()=>self.skipWaiting())
+  caches.open(CACHE).then(cache=>cache.addAll(CORE.map(path=>new Request(path,{cache:'reload'})))).then(()=>self.skipWaiting())
 ));
 self.addEventListener('activate',event=>event.waitUntil(
   caches.keys()
@@ -21,16 +21,12 @@ self.addEventListener('fetch',event=>{
   event.respondWith((async()=>{
     const cache=await caches.open(CACHE);
     try{
-      const response=await fetch(req);
-      if(response.ok) await cache.put(req,response.clone());
+      const response=await fetch(req,{cache:'no-store'});
+      if(response.ok && response.status===200) { try { await cache.put(req,response.clone()); } catch(e) {} }
       return response;
     }catch(error){
       const cached=await cache.match(req);
       if(cached)return cached;
-      if(req.mode==='navigate'){
-        const shell=await cache.match(BASE+'index.html');
-        if(shell)return shell;
-      }
       return new Response('This page is not available offline.',{status:503,headers:{'Content-Type':'text/plain'}});
     }
   })());

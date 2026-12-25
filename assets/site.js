@@ -45,8 +45,70 @@ function renderBook(published){
   list.innerHTML=groups.map(g=>'<section class="toc-group"><h3>'+esc(g.label)+'</h3><ul class="chapter-list">'+g.chapters.map(c=>'<li><a href="'+url('read/?book='+encodeURIComponent(book.slug)+'&chapter='+c.number)+'"><span class="chapter-num">'+String(c.number).padStart(2,'0')+'</span><span>'+esc(c.title)+'</span><span class="chapter-arrow">↗</span></a></li>').join('')+'</ul></section>').join('');
  }).catch(()=>{$('#contents-list').textContent='The chapter list could not be loaded.'});
 }
-function markdownText(text){return String(text||'').split(/\n\s*\n/).map(p=>'<p>'+esc(p).replace(/\n/g,'<br>')+'</p>').join('')}
-async function renderReader(published){const host=$('#reader-app');if(!host)return;const params=new URLSearchParams(location.search),slug=params.get('book'),number=Number(params.get('chapter')||1),book=published.find(b=>b.slug===slug);if(!book){host.innerHTML='<div class="empty"><h3>Book not found.</h3><a class="under-link" href="'+url('books/')+'">BACK TO BOOKS ↗</a></div>';return}try{const data=await loadChapterFile(book);const chapters=(data.chapters||[]).filter(c=>c.published===true).sort((a,b)=>a.number-b.number);const i=chapters.findIndex(c=>Number(c.number)===number);if(i<0)throw Error('Chapter unavailable');const chapter=chapters[i];const prev=chapters[i-1],next=chapters[i+1];const saved=localStorage.getItem('bp-bookmark-'+slug);host.innerHTML='<div class="reader-tools"><div class="left"><a class="back-link" href="'+url('book/?id='+encodeURIComponent(slug))+'">← '+esc(book.title)+'</a></div><div class="right"><button id="font-down" aria-label="Decrease text size">A−</button><button id="font-up" aria-label="Increase text size">A+</button><button id="bookmark">☆ BOOKMARK</button><button id="save-offline">↓ SAVE OFFLINE</button></div></div><div class="reader-title"><p class="eyebrow">'+esc(book.title)+' · CHAPTER '+chapter.number+'</p><h1>'+esc(chapter.title)+'</h1><p class="muted">By '+esc(book.author)+'</p></div><article class="reader-content" id="chapter-text">'+markdownText(chapter.content)+'</article><div class="reader-nav"><a href="'+(prev?url('read/?book='+encodeURIComponent(slug)+'&chapter='+prev.number):url('book/?id='+encodeURIComponent(slug)))+'">← PREVIOUS</a><a href="'+url('book/?id='+encodeURIComponent(slug))+'">CONTENTS</a><a href="'+(next?url('read/?book='+encodeURIComponent(slug)+'&chapter='+next.number):url('book/?id='+encodeURIComponent(slug)))+'">NEXT →</a></div>';let size=19;$('#font-down').onclick=()=>{size=Math.max(15,size-1);$('#chapter-text').style.fontSize=size+'px'};$('#font-up').onclick=()=>{size=Math.min(27,size+1);$('#chapter-text').style.fontSize=size+'px'};const mark=$('#bookmark');mark.textContent=saved===String(number)?'★ BOOKMARK':'☆ BOOKMARK';mark.onclick=()=>{localStorage.setItem('bp-bookmark-'+slug,String(number));mark.textContent='★ BOOKMARK';toast('Reading position bookmarked')};$('#save-offline').onclick=async()=>{try{const cache=await caches.open('book-publishing-reader-v2');await cache.addAll([url(''),url('books/'),url('book/?id='+encodeURIComponent(slug)),url('read/?book='+encodeURIComponent(slug)+'&chapter='+number),url('data/books.json'),url('data/chapters/'+(book.chapterFile||slug+'.json'))]);toast('This book is saved for offline reading')}catch(e){toast('Could not save offline. Open the site online first.')}}}catch(e){host.innerHTML='<div class="empty"><h3>Chapter unavailable.</h3><p>This chapter may be a draft or has not been published.</p><a class="under-link" href="'+url('book/?id='+encodeURIComponent(slug))+'">BACK TO BOOK ↗</a></div>'}}
+function markdownInline(value){
+ return esc(value)
+  .replace(/`([^`]+)`/g,'<code>$1</code>')
+  .replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>')
+  .replace(/__([^_]+)__/g,'<strong>$1</strong>')
+  .replace(/\*([^*]+)\*/g,'<em>$1</em>')
+  .replace(/_([^_]+)_/g,'<em>$1</em>');
+}
+function markdownText(text){
+ const lines=String(text||'').replace(/\r/g,'').split('\n');
+ const out=[];let paragraph=[],listType='',listItems=[],quote=[];
+ const flushParagraph=()=>{if(paragraph.length){out.push('<p>'+paragraph.map(markdownInline).join('<br>')+'</p>');paragraph=[]}};
+ const flushList=()=>{if(listItems.length){out.push('<'+listType+'>'+listItems.map(x=>'<li>'+markdownInline(x)+'</li>').join('')+'</'+listType+'>');listItems=[];listType=''}};
+ const flushQuote=()=>{if(quote.length){out.push('<blockquote>'+quote.map(x=>'<p>'+markdownInline(x)+'</p>').join('')+'</blockquote>');quote=[]}};
+ for(const line of lines){
+  const trimmed=line.trim();
+  if(!trimmed){flushParagraph();flushList();flushQuote();continue}
+  let m;
+  if((m=trimmed.match(/^(#{1,3})\s+(.+)$/))){flushParagraph();flushList();flushQuote();const level=m[1].length;out.push('<h'+level+'>'+markdownInline(m[2])+'</h'+level+'>');continue}
+  if(/^([-*_])\1\1+\s*$/.test(trimmed)){flushParagraph();flushList();flushQuote();out.push('<hr>');continue}
+  if((m=trimmed.match(/^>\s?(.*)$/))){flushParagraph();flushList();quote.push(m[1]);continue}else flushQuote();
+  if((m=trimmed.match(/^[-*+]\s+(.+)$/))){flushParagraph();if(listType!=='ul'){flushList();listType='ul'}listItems.push(m[1]);continue}
+  if((m=trimmed.match(/^\d+[.)]\s+(.+)$/))){flushParagraph();if(listType!=='ol'){flushList();listType='ol'}listItems.push(m[1]);continue}
+  flushList();paragraph.push(trimmed);
+ }
+ flushParagraph();flushList();flushQuote();
+ return out.join('\n');
+}
+async function renderReader(published){
+ const host=$('#reader-app');if(!host)return;
+ const params=new URLSearchParams(location.search),slug=params.get('book'),number=Number(params.get('chapter')||1),book=published.find(b=>b.slug===slug);
+ if(!book){host.innerHTML='<div class="empty"><h3>Book not found.</h3><a class="under-link" href="'+url('books/')+'">BACK TO BOOKS ↗</a></div>';return}
+ try{
+  const data=await loadChapterFile(book),chapters=(data.chapters||[]).filter(c=>c.published===true).sort((a,b)=>a.number-b.number);
+  const i=chapters.findIndex(c=>Number(c.number)===number);if(i<0)throw Error('Chapter unavailable');
+  const chapter=chapters[i],prev=chapters[i-1],next=chapters[i+1],saved=localStorage.getItem('bp-bookmark-'+slug);
+  const chapterOptions=chapters.map(c=>'<option value="'+c.number+'" '+(Number(c.number)===number?'selected':'')+'>Chapter '+String(c.number).padStart(2,'0')+' — '+esc(c.title)+'</option>').join('');
+  host.innerHTML=
+   '<div class="reader-progress" aria-hidden="true"><span id="reader-progress-fill"></span></div>'+
+   '<div class="reader-toolbar">'+
+    '<a class="reader-back" href="'+url('book/?id='+encodeURIComponent(slug))+'"><span aria-hidden="true">←</span><span><small>BACK TO BOOK</small><strong>'+esc(book.title)+'</strong></span></a>'+
+    '<div class="reader-location"><span>READING EDITION</span><strong>'+String(i+1).padStart(2,'0')+' <i>/</i> '+String(chapters.length).padStart(2,'0')+'</strong></div>'+
+    '<div class="reader-actions"><button id="font-down" title="Decrease text size" aria-label="Decrease text size">A−</button><button id="font-up" title="Increase text size" aria-label="Increase text size">A+</button><button id="bookmark" title="Bookmark this chapter">☆</button><button id="save-offline" title="Save book for offline reading">↓</button></div>'+
+   '</div>'+
+   '<div class="reader-workspace"><div class="reader-document">'+
+    '<div class="document-topline"><span>ASTERFOLD PRESS</span><span>THE READING ROOM · '+String(number).padStart(2,'0')+'</span></div>'+
+    '<header class="document-heading"><p class="eyebrow">'+esc(book.title)+' · CHAPTER '+chapter.number+'</p><h1>'+esc(chapter.title)+'</h1><p class="document-byline">A work by '+esc(book.author)+'</p></header>'+
+    '<article class="reader-content" id="chapter-text">'+markdownText(chapter.content)+'</article>'+
+    '<footer class="document-footer"><span>ASTERFOLD PRESS</span><span>— '+String(i+1).padStart(2,'0')+' —</span><span>END OF SECTION</span></footer>'+
+   '</div></div>'+
+   '<div class="reader-bottom"><label class="chapter-jump"><span>JUMP TO SECTION</span><select id="chapter-jump" aria-label="Jump to chapter">'+chapterOptions+'</select></label>'+
+    '<nav class="reader-nav" aria-label="Chapter navigation"><a class="reader-prev" href="'+(prev?url('read/?book='+encodeURIComponent(slug)+'&chapter='+prev.number):url('book/?id='+encodeURIComponent(slug)))+'"><small>PREVIOUS</small><strong>'+(prev?esc(prev.title):'Book details')+'</strong></a><a class="reader-contents" href="'+url('book/?id='+encodeURIComponent(slug))+'">CONTENTS</a><a class="reader-next" href="'+(next?url('read/?book='+encodeURIComponent(slug)+'&chapter='+next.number):url('book/?id='+encodeURIComponent(slug)))+'"><small>NEXT</small><strong>'+(next?esc(next.title):'Back to book')+' →</strong></a></nav>'+
+   '</div>';
+  let size=18;
+  $('#font-down').onclick=()=>{size=Math.max(15,size-1);$('#chapter-text').style.fontSize=size+'px'};
+  $('#font-up').onclick=()=>{size=Math.min(25,size+1);$('#chapter-text').style.fontSize=size+'px'};
+  const mark=$('#bookmark');mark.textContent=saved===String(number)?'★':'☆';mark.setAttribute('aria-pressed',String(saved===String(number)));
+  mark.onclick=()=>{const active=localStorage.getItem('bp-bookmark-'+slug)===String(number);if(active){localStorage.removeItem('bp-bookmark-'+slug);mark.textContent='☆';mark.setAttribute('aria-pressed','false');toast('Bookmark removed')}else{localStorage.setItem('bp-bookmark-'+slug,String(number));mark.textContent='★';mark.setAttribute('aria-pressed','true');toast('Chapter bookmarked')}};
+  $('#chapter-jump').onchange=e=>{location.href=url('read/?book='+encodeURIComponent(slug)+'&chapter='+e.target.value)};
+  $('#save-offline').onclick=async()=>{try{const cache=await caches.open('book-publishing-reader-v3');await cache.addAll([url(''),url('books/'),url('book/?id='+encodeURIComponent(slug)),url('read/?book='+encodeURIComponent(slug)+'&chapter='+number),url('data/books.json'),url('data/chapters/'+(book.chapterFile||slug+'.json'))]);toast('Book saved for offline reading')}catch(e){toast('Open the book online once before saving it offline')}};
+  const updateProgress=()=>{const root=document.documentElement,max=root.scrollHeight-window.innerHeight,p=max>0?window.scrollY/max:0;$('#reader-progress-fill').style.width=(p*100)+'%'};
+  updateProgress();window.addEventListener('scroll',updateProgress,{passive:true});
+ }catch(e){host.innerHTML='<div class="empty"><h3>Chapter unavailable.</h3><p>This chapter may be a draft or has not been published.</p><a class="under-link" href="'+url('book/?id='+encodeURIComponent(slug))+'">BACK TO BOOK ↗</a></div>'}
+}
 function initTheme(){
  const meta=document.querySelector('meta[name="theme-color"]');
  const sync=()=>{

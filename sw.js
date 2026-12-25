@@ -1,4 +1,4 @@
-const CACHE='book-publishing-static-v14';
+const CACHE='book-publishing-static-v15';
 const BASE='/book-publishing/';
 const CORE=[
   BASE,BASE+'index.html',BASE+'books/',BASE+'books/index.html',
@@ -27,6 +27,8 @@ self.addEventListener('fetch',event=>{
     }catch(error){
       const cached=await cache.match(req);
       if(cached)return cached;
+      const keys=await caches.keys();
+      for(const key of keys){if(key!==CACHE){const saved=await (await caches.open(key)).match(req);if(saved)return saved}}
       return new Response('This page is not available offline.',{status:503,headers:{'Content-Type':'text/plain'}});
     }
   })());

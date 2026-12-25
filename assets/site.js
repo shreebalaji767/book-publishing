@@ -258,13 +258,41 @@ async function renderReader(published){
     if(!translated)translateButton.textContent='文A';
    }
   };
-  let size=18;
-  $('#font-down').onclick=()=>{size=Math.max(15,size-1);$('#chapter-text').style.fontSize=size+'px'};
-  $('#font-up').onclick=()=>{size=Math.min(25,size+1);$('#chapter-text').style.fontSize=size+'px'};
+  let size=Number(localStorage.getItem('bp-reader-font-size'))||18;
+  size=Math.max(15,Math.min(25,size));
+  $('#chapter-text').style.fontSize=size+'px';
+  const setReaderSize=next=>{size=Math.max(15,Math.min(25,next));$('#chapter-text').style.fontSize=size+'px';localStorage.setItem('bp-reader-font-size',String(size))};
+  $('#font-down').onclick=()=>setReaderSize(size-1);
+  $('#font-up').onclick=()=>setReaderSize(size+1);
   const mark=$('#bookmark');mark.textContent=saved===String(number)?'★':'☆';mark.setAttribute('aria-pressed',String(saved===String(number)));
   mark.onclick=()=>{const active=localStorage.getItem('bp-bookmark-'+slug)===String(number);if(active){localStorage.removeItem('bp-bookmark-'+slug);mark.textContent='☆';mark.setAttribute('aria-pressed','false');toast('Bookmark removed')}else{localStorage.setItem('bp-bookmark-'+slug,String(number));mark.textContent='★';mark.setAttribute('aria-pressed','true');toast('Chapter bookmarked')}};
   $('#chapter-jump').onchange=e=>{location.href=url('read/?book='+encodeURIComponent(slug)+'&chapter='+e.target.value)};
-  $('#save-offline').onclick=async()=>{try{const cache=await caches.open('book-publishing-reader-v3');await cache.addAll([url(''),url('books/'),url('book/?id='+encodeURIComponent(slug)),url('read/?book='+encodeURIComponent(slug)+'&chapter='+number),url('data/books.json'),url('data/chapters/'+(book.chapterFile||slug+'.json'))]);toast('Book saved for offline reading')}catch(e){toast('Open the book online once before saving it offline')}};
+  const saveOffline=$('#save-offline');
+  saveOffline.setAttribute('aria-label','Save the complete book for offline reading');
+  saveOffline.onclick=async()=>{
+   const originalLabel=saveOffline.textContent;
+   saveOffline.disabled=true;
+   saveOffline.textContent='…';
+   try{
+    const cache=await caches.open('book-publishing-reader-v4');
+    const chapterUrl=url('data/chapters/'+(book.chapterFile||slug+'.json'));
+    const requests=[url(''),url('books/'),url('book/'),url('read/'),url('data/books.json'),chapterUrl];
+    for(const path of requests){
+     const response=await fetch(path,{cache:'no-store'});
+     if(!response.ok)throw Error('Could not download '+path);
+     await cache.put(path,response.clone());
+    }
+    toast('Complete book saved for offline reading');
+    translationStatus.textContent='This book and its chapters are saved on this device. You can now open chapters without an internet connection.';
+   }catch(error){
+    console.error('Offline save failed:',error);
+    toast('Could not save the book. Check your connection and try again.');
+    translationStatus.textContent='Offline save failed. Keep this page open while online and try again.';
+   }finally{
+    saveOffline.disabled=false;
+    saveOffline.textContent=originalLabel;
+   }
+  };
   const updateProgress=()=>{const root=document.documentElement,max=root.scrollHeight-window.innerHeight,p=max>0?window.scrollY/max:0;$('#reader-progress-fill').style.width=(p*100)+'%'};
   updateProgress();window.addEventListener('scroll',updateProgress,{passive:true});
  }catch(e){host.innerHTML='<div class="empty"><h3>Chapter unavailable.</h3><p>This chapter may be a draft or has not been published.</p><a class="under-link" href="'+url('book/?id='+encodeURIComponent(slug))+'">BACK TO BOOK ↗</a></div>'}
@@ -327,6 +355,38 @@ function initMotion(){
 }
 
 
+function initMobileNavigation(){
+ document.querySelectorAll('.header').forEach((header,index)=>{
+  const brand=header.querySelector('.brand'),nav=header.querySelector('nav');
+  if(!brand||!nav||header.querySelector('.nav-toggle'))return;
+  if(!nav.id)nav.id='primary-navigation-'+(index+1);
+  const toggle=document.createElement('button');
+  toggle.type='button';
+  toggle.className='nav-toggle';
+  toggle.setAttribute('aria-controls',nav.id);
+  toggle.setAttribute('aria-expanded','false');
+  toggle.setAttribute('aria-label','Open navigation');
+  toggle.innerHTML='<span aria-hidden="true">☰</span><span class="nav-toggle-label">MENU</span>';
+  brand.insertAdjacentElement('afterend',toggle);
+  const close=()=>{
+   header.classList.remove('nav-open');
+   toggle.setAttribute('aria-expanded','false');
+   toggle.setAttribute('aria-label','Open navigation');
+   toggle.innerHTML='<span aria-hidden="true">☰</span><span class="nav-toggle-label">MENU</span>';
+  };
+  toggle.addEventListener('click',()=>{
+   const open=!header.classList.contains('nav-open');
+   header.classList.toggle('nav-open',open);
+   toggle.setAttribute('aria-expanded',String(open));
+   toggle.setAttribute('aria-label',open?'Close navigation':'Open navigation');
+   toggle.innerHTML=open?'<span aria-hidden="true">×</span><span class="nav-toggle-label">CLOSE</span>':'<span aria-hidden="true">☰</span><span class="nav-toggle-label">MENU</span>';
+  });
+  nav.addEventListener('click',event=>{if(event.target.closest('a'))close()});
+  header.addEventListener('keydown',event=>{if(event.key==='Escape')close()});
+  window.addEventListener('resize',()=>{if(window.innerWidth>640)close()},{passive:true});
+ });
+}
+
 function initInstall(){
  let deferredPrompt=null;
  const navs=document.querySelectorAll('.header nav');
@@ -361,7 +421,7 @@ function initInstall(){
  });
 }
 
-(async()=>{document.querySelectorAll('[data-year]').forEach(e=>e.textContent=new Date().getFullYear());initTheme();initMotion();initInstall();initSiteQuote();const page=document.body.dataset.page;if(page==='home')renderHome();const published=page==='home'?[]:await loadBooks();if(page==='books')renderCatalogue(published);if(page==='book')renderBook(published);if(page==='reader')renderReader(published);if('serviceWorker'in navigator){
+(async()=>{document.querySelectorAll('[data-year]').forEach(e=>e.textContent=new Date().getFullYear());initTheme();initMotion();initMobileNavigation();initInstall();initSiteQuote();const page=document.body.dataset.page;if(page==='home')renderHome();const published=page==='home'?[]:await loadBooks();if(page==='books')renderCatalogue(published);if(page==='book')renderBook(published);if(page==='reader')renderReader(published);if('serviceWorker'in navigator){
 let hadController=!!navigator.serviceWorker.controller;
 let refreshing=false;
 navigator.serviceWorker.addEventListener('controllerchange',()=>{

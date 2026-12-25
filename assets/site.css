@@ -1727,3 +1727,18 @@ button,a,input,select{touch-action:manipulation}
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
+
+/* Keep every catalogue card on the same paper surface.
+   Prevent legacy position-based pastel colours from changing newly added books. */
+.book-card:nth-child(even),
+.book-card:nth-child(3n){
+ background:var(--surface);
+ border-color:var(--line);
+ box-shadow:0 2px 8px rgba(25,35,35,.025);
+}
+.book-card:nth-child(even):hover,
+.book-card:nth-child(3n):hover{
+ background:var(--surface);
+ border-color:#aab9b3;
+ box-shadow:0 12px 28px rgba(25,35,35,.07);
+}

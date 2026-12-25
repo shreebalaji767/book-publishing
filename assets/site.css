@@ -2436,3 +2436,10 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{
  .reading-hero-copy,.reading-hero-copy .eyebrow,.reading-hero-copy h1,.reading-lede,.reading-actions,.reading-hero-meta,.reading-desk{animation:none!important}
  .quote-main blockquote.quote-changing{animation:none!important}
 }
+
+/* Free chapter translation controls */
+.reader-translate-select{max-width:112px;min-width:82px;height:36px;padding:0 7px;border:1px solid var(--line,#c9c4b8);border-radius:3px;background:var(--paper,#f5f4f0);color:var(--ink,#26363b);font:inherit;font-size:12px}
+.reader-actions #translate-chapter{font-size:17px;font-weight:700}
+.reader-actions #translate-chapter:disabled{opacity:.55;cursor:wait}
+.translation-status{max-width:760px;margin:0 auto 18px;padding:10px 14px;border-left:2px solid var(--accent,#9b7950);color:var(--muted,#687477);font-size:12px;line-height:1.6}
+@media(max-width:620px){.reader-translate-select{max-width:88px;min-width:76px}.reader-actions{gap:5px;flex-wrap:wrap}}

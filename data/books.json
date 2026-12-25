@@ -96,13 +96,13 @@
       "Nonfiction",
       "Workplace"
     ],
-    "status": "In preparation",
+    "status": "Complete",
     "published": true,
     "featured": false,
     "language": "English",
     "chapterFile": "science-of-looking-busy.json",
-    "structureLabel": "24 chapters · 4 parts",
-    "contentsDescription": "Introduction, 24 chapters across four parts, a conclusion, and a final appendix.",
+    "structureLabel": "24 chapters · 3 parts",
+    "contentsDescription": "Introduction and 24 chapters across three parts.",
     "copyrightPage": [
       "Copyright © 2026 A. N. Occupied. All rights reserved.",
       "No part of this publication may be reproduced, distributed, or transmitted in any form without prior written permission from the publisher, except for brief quotations used in reviews, criticism, or educational discussion.",
@@ -258,12 +258,7 @@
           {
             "number": "18",
             "title": "Creating the Appearance of a Major Breakthrough"
-          }
-        ]
-      },
-      {
-        "label": "PART IV — MASTERY OF THE PROFESSION",
-        "items": [
+          },
           {
             "number": "19",
             "title": "Becoming Indispensable by Being Permanently Unavailable"
@@ -287,36 +282,6 @@
           {
             "number": "24",
             "title": "Congratulations: You Are Now Too Busy to Read This Book"
-          }
-        ]
-      },
-      {
-        "label": "CONCLUSION",
-        "items": [
-          {
-            "number": "—",
-            "title": "The Ultimate Achievement: Having Nothing to Do and Nobody Knowing It"
-          }
-        ]
-      },
-      {
-        "label": "FINAL APPENDIX",
-        "items": [
-          {
-            "number": "A",
-            "title": "The Busy Person's Professional Vocabulary"
-          },
-          {
-            "number": "B",
-            "title": "The Ten Commandments of Looking Busy"
-          },
-          {
-            "number": "C",
-            "title": "A Self-Assessment Test: Are You Actually Working?"
-          },
-          {
-            "number": "D",
-            "title": "Certificate of Advanced Professional Occupation"
           }
         ]
       }

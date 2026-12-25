@@ -1827,3 +1827,23 @@ body.dark .desk-stamp{background:var(--panel)}
  .reading-note-link{grid-column:1}
  .quote-controls{align-items:flex-start;flex-direction:column}
 }
+
+
+/* Shared parody observation strip on every interior page */
+.site-quote{
+ display:grid;grid-template-columns:minmax(120px,.42fr) minmax(0,1.6fr) auto;
+ align-items:center;gap:clamp(14px,3vw,34px);
+ padding:17px max(var(--gutter),calc((100% - 1080px)/2));
+ background:var(--panel);border-bottom:1px solid var(--line);
+}
+.site-quote-label{color:var(--muted);font:700 7px/1.6 var(--sans);letter-spacing:.14em}
+.site-quote-text{margin:0;color:var(--ink);font:italic clamp(15px,1.8vw,20px)/1.4 var(--serif)}
+.site-quote-next{padding:9px 0;border:0;background:none;color:var(--accent);font:700 7px var(--sans);letter-spacing:.11em;white-space:nowrap;cursor:pointer}
+.site-quote-next:hover{text-decoration:underline;text-underline-offset:4px}
+body.dark .site-quote{background:var(--panel)}
+@media(max-width:640px){
+ .site-quote{grid-template-columns:1fr auto;gap:8px 12px;padding:14px 18px}
+ .site-quote-label{grid-column:1}
+ .site-quote-text{grid-column:1/-1;grid-row:2;font-size:16px}
+ .site-quote-next{grid-column:2;grid-row:1}
+}

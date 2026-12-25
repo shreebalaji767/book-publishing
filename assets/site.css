@@ -2403,3 +2403,36 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{
   html{scroll-behavior:auto}
   *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}
 }
+
+
+/* READING ROOM MOTION — quiet, tactile, and intentionally restrained */
+@media (prefers-reduced-motion: no-preference) {
+ .reading-hero-grid{perspective:1100px}
+ .reading-hero-copy{animation:reading-copy-arrive 850ms cubic-bezier(.2,.75,.25,1) both}
+ .reading-hero-copy .eyebrow{animation:reading-copy-arrive 650ms 80ms cubic-bezier(.2,.75,.25,1) both}
+ .reading-hero-copy h1{animation:reading-title-arrive 950ms 120ms cubic-bezier(.2,.75,.25,1) both}
+ .reading-lede{animation:reading-copy-arrive 750ms 240ms cubic-bezier(.2,.75,.25,1) both}
+ .reading-actions{animation:reading-copy-arrive 750ms 340ms cubic-bezier(.2,.75,.25,1) both}
+ .reading-hero-meta{animation:reading-copy-arrive 750ms 430ms cubic-bezier(.2,.75,.25,1) both}
+ .reading-desk{animation:desk-arrive 1s 180ms cubic-bezier(.2,.75,.25,1) both}
+ .desk-book{transform-origin:50% 85%;transition:transform 500ms cubic-bezier(.2,.75,.25,1),box-shadow 500ms}
+ .reading-desk:hover .desk-book{transform:translateY(-7px) rotate(-2deg);box-shadow:12px 16px 0 rgba(38,54,59,.12)}
+ .desk-stamp{transition:transform 450ms cubic-bezier(.2,.75,.25,1)}
+ .reading-desk:hover .desk-stamp{transform:rotate(-12deg) scale(1.06)}
+ .reading-note-mark{transition:transform 500ms cubic-bezier(.2,.75,.25,1)}
+ .reading-note:hover .reading-note-mark{transform:rotate(-9deg) translateY(-4px)}
+ .quote-main blockquote{transition:opacity 220ms,transform 220ms}
+ .quote-main blockquote.quote-changing{animation:quote-change 420ms cubic-bezier(.2,.75,.25,1) both}
+ .quote-controls button,.reading-text-link,.reading-note-link{transition:transform 260ms cubic-bezier(.2,.75,.25,1),color 260ms}
+ .quote-controls button:hover,.reading-text-link:hover,.reading-note-link:hover{transform:translateX(4px)}
+ .reading-actions .button{transition:transform 280ms cubic-bezier(.2,.75,.25,1),box-shadow 280ms}
+ .reading-actions .button:hover{transform:translateY(-4px);box-shadow:5px 7px 0 rgba(38,54,59,.18)}
+}
+@keyframes reading-copy-arrive{from{opacity:0;translate:0 18px}to{opacity:1;translate:0 0}}
+@keyframes reading-title-arrive{from{opacity:0;translate:0 25px;clip-path:inset(0 0 18% 0)}to{opacity:1;translate:0 0;clip-path:inset(0)}}
+@keyframes desk-arrive{from{opacity:0;transform:translate3d(18px,18px,0) rotate(2deg)}to{opacity:1;transform:translate3d(0,0,0) rotate(0)}}
+@keyframes quote-change{from{opacity:.25;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){
+ .reading-hero-copy,.reading-hero-copy .eyebrow,.reading-hero-copy h1,.reading-lede,.reading-actions,.reading-hero-meta,.reading-desk{animation:none!important}
+ .quote-main blockquote.quote-changing{animation:none!important}
+}

@@ -294,6 +294,17 @@
           }
         ]
       }
+    ],
+    "warning": [
+      "*An Important Notice to Readers, Employees, Managers, and Anyone Who Has Ever Scheduled a Meeting to Discuss Another Meeting.*",
+      "This book is a work of satire and parody. It humorously examines workplace culture, professional busyness, administrative procedures, corporate communication, and the tendency to confuse visible activity with meaningful productivity.",
+      "The examples, fictional organizations, characters, formulas, assessments, and professional techniques presented in this book are intended for entertainment and commentary.",
+      "They should not be interpreted as genuine instructions to deceive employers, deliberately avoid responsibilities, waste colleagues' time, manufacture unnecessary work, or misrepresent professional achievements.",
+      "The author does not recommend intentionally creating confusion, delaying assignments, overloading colleagues, or substituting appearances for actual results.",
+      "Any resemblance to real organizations, departments, meetings, committees, or workplace situations is coincidental or satirical.",
+      "**A final caution:** Reading this book will not automatically make you more productive. However, discussing its contents in an unnecessary two-hour meeting may provide an excellent opportunity to demonstrate several of the behaviours described within it.",
+      "Proceed accordingly.",
+      "**A. N. Occupied**"
     ]
   }
 ]

@@ -40,6 +40,15 @@ function renderBook(published){
    }
    list.className='empty';list.innerHTML='<p>Chapters will appear here when they are published.</p>';return
   }
+  if(book.tableOfContents&&book.tableOfContents.length){
+   list.className='toc-groups';
+   list.innerHTML=book.tableOfContents.map(g=>'<section class="toc-group"><h3>'+esc(g.label)+'</h3><ul class="chapter-list">'+g.items.map(item=>{
+    const chapter=chapters.find(c=>c.title.toLowerCase().includes(item.title.toLowerCase())||item.title.toLowerCase().includes(c.title.toLowerCase()));
+    const label='<span class="chapter-num">'+esc(item.number)+'</span><span>'+esc(item.title)+'</span>';
+    return '<li>'+(chapter?'<a href="'+url('read/?book='+encodeURIComponent(book.slug)+'&chapter='+chapter.number)+'">'+label+'<span class="chapter-arrow">↗</span></a>':'<span class="chapter-unavailable">'+label+'</span>')+'</li>';
+   }).join('')+'</ul></section>').join('');
+   return;
+  }
   const groups=[];
   chapters.forEach(c=>{
    const match=String(c.content||'').match(/^#\s*\*{0,2}PART\s+([IVX]+)\s*[—-]\s*([^*\n]+)\*{0,2}/im);
@@ -49,8 +58,7 @@ function renderBook(published){
    group.chapters.push(c);
   });
   list.className='toc-groups';
-  list.innerHTML=groups.map(g=>'<section class="toc-group"><h3>'+esc(g.label)+'</h3><ul class="chapter-list">'+g.chapters.map(c=>'<li><a href="'+url('read/?book='+encodeURIComponent(book.slug)+'&chapter='+c.number)+'"><span class="chapter-num">'+String(c.number).padStart(2,'0')+'</span><span>'+esc(c.title)+'</span><span class="chapter-arrow">↗</span></a></li>').join('')+'</ul></section>').join('');
- }).catch(()=>{$('#contents-list').textContent='The chapter list could not be loaded.'});
+  list.innerHTML=groups.map(g=>'<section class="toc-group"><h3>'+esc(g.label)+'</h3><ul class="chapter-list">'+g.chapters.map(c=>'<li><a href="'+url('read/?book='+encodeURIComponent(book.slug)+'&chapter='+c.number)+'"><span class="chapter-num">'+String(c.number).padStart(2,'0')+'</span><span>'+esc(c.title)+'</span><span class="chapter-arrow">↗</span></a></li>').join('')+'</ul></section>').join(''); }).catch(()=>{$('#contents-list').textContent='The chapter list could not be loaded.'});
 }
 function markdownInline(value){
  return esc(value)

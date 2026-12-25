@@ -7,7 +7,29 @@ async function loadBooks(){try{const r=await fetch(url('data/books.json'));if(!r
 function toast(msg){const el=$('#toast');if(!el)return;el.textContent=msg;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),2200)}
 function cover(book,cls='cover'){return ''}
 function card(book){return '<a class="book-card" href="'+url('book/?id='+encodeURIComponent(book.slug))+'">'+cover(book)+'<p class="genre">'+esc((book.genres||[]).join(' · ')||'Fiction')+'</p><h3>'+esc(book.title)+'</h3><p class="author">By '+esc(book.author)+'</p></a>'}
-function renderHome(published){const target=$('#featured-books');if(!target)return;const featured=published.filter(b=>b.featured).slice(0,4);const picks=(featured.length?featured:published).slice(0,4);target.innerHTML=picks.map(card).join('');$('#home-empty')?.classList.toggle('hidden',published.length>0)}
+const parodyQuotes=[
+ "A meeting is a room in which decisions go to acquire witnesses.",
+ "An empty calendar is not free time. It is an invitation written in invisible ink.",
+ "Productivity is completing the task. Professional visibility is ensuring three departments know you intended to complete it.",
+ "A deadline is a calendar event that turns six weeks of avoidance into seventeen minutes of urgency.",
+ "Some people climb the corporate ladder. Others schedule a meeting to discuss the ladder's strategic alignment."
+];
+function renderHome(published){
+ const target=$('#featured-books');if(!target)return;
+ const picks=[...published].sort((a,b)=>Number(Boolean(b.featured))-Number(Boolean(a.featured)));
+ target.innerHTML=picks.map((book,i)=>'<a class="home-book-card '+(book.featured?'is-featured':'')+'" href="'+url('book/?id='+encodeURIComponent(book.slug))+'"><span class="home-book-top"><span>'+esc((book.genres||[]).join(' · ')||'READING EDITION')+'</span><span>'+String(i+1).padStart(2,'0')+'</span></span><span class="home-book-title">'+esc(book.title)+'</span><span class="home-book-subtitle">'+esc(book.subtitle||book.description||'Open this title to begin reading.')+'</span><span class="home-book-bottom">OPEN BOOK <b>↗</b></span></a>').join('');
+ $('#home-empty')?.classList.toggle('hidden',published.length>0);
+ const quote=$('#home-quote'),index=$('#quote-index'),button=$('#next-quote');
+ if(quote&&button){
+  let current=0;
+  button.addEventListener('click',()=>{
+   current=(current+1)%parodyQuotes.length;
+   quote.textContent='“'+parodyQuotes[current]+'”';
+   if(index)index.textContent='OBSERVATION '+String(current+1).padStart(2,'0')+' / '+String(parodyQuotes.length).padStart(2,'0');
+  });
+ }
+ revealCards(target);
+}
 function renderCatalogue(published){const target=$('#book-results');if(!target)return;const search=$('#book-search'),filter=$('#genre-filter');const genres=[...new Set(published.flatMap(b=>b.genres||[]))].sort();filter.innerHTML='<option value="">All genres</option>'+genres.map(g=>'<option value="'+esc(g)+'">'+esc(g)+'</option>').join('');const draw=()=>{const q=search.value.trim().toLowerCase(),g=filter.value;const found=published.filter(b=>(!g||(b.genres||[]).includes(g))&&[b.title,b.author,b.description,...(b.genres||[])].join(' ').toLowerCase().includes(q));target.innerHTML=found.map(card).join('');revealCards(target);$('#catalogue-empty').classList.toggle('hidden',found.length>0);$('#catalogue-waiting').classList.toggle('hidden',published.length>0)};search.addEventListener('input',draw);filter.addEventListener('change',draw);draw()}
 async function loadChapterFile(book){const file=book.chapterFile||book.slug+'.json';const r=await fetch(url('data/chapters/'+file));if(!r.ok)throw Error('Chapter file not found');return r.json()}
 function renderBook(published){

@@ -1554,3 +1554,7 @@ body.dark .reader-content code{background:#303a35}
  .document-heading h1{font-size:30px}
 }
 @media(prefers-reduced-motion:reduce){.reader-progress span{transition:none}}
+
+/* Table of contents: stack every part vertically in one full-width column */
+.toc-groups{grid-template-columns:minmax(0,1fr)!important;gap:26px!important}
+.toc-group{width:100%;min-width:0}

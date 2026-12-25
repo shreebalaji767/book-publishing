@@ -315,5 +315,213 @@
       "Proceed accordingly.",
       "**A. N. Occupied**"
     ]
+  },
+  {
+    "id": "my-dad-wasnt-rich-enough",
+    "slug": "my-dad-wasnt-rich-enough",
+    "title": "My Dad Wasn't Rich Enough",
+    "subtitle": "How to Become Rich by Reading About Rich People Without Actually Learning How",
+    "author": "Asterfold Press",
+    "description": "A son compares his financially responsible father with his best friend's wealthier father, discovers the language of financial gurus, and turns borrowed wisdom, motivational slogans, and an impressive vocabulary into a publishing business of his own.",
+    "genres": [
+      "Satire",
+      "Humour",
+      "Personal Finance Parody",
+      "Nonfiction"
+    ],
+    "status": "In preparation",
+    "published": true,
+    "featured": false,
+    "language": "English",
+    "chapterFile": "my-dad-wasnt-rich-enough.json",
+    "structureLabel": "28 chapters · 6 parts",
+    "contentsDescription": "28 satirical chapters across six parts. The contents are visible now; chapter text will appear as it is published.",
+    "copyrightPage": [
+      "Copyright © 2026 Asterfold Press. All rights reserved.",
+      "My Dad Wasn't Rich Enough: How to Become Rich by Reading About Rich People Without Actually Learning How.",
+      "Published by Asterfold Press / Office of Narrative Affairs.",
+      "First digital edition, 2026.",
+      "No part of this publication may be reproduced, distributed, or transmitted in any form or by any means, except for brief quotations used in reviews or critical discussion, without prior written permission from the publisher.",
+      "This is an original work of satire. It is not affiliated with, endorsed by, or sponsored by Robert Kiyosaki, the author of Rich Dad Poor Dad, or any related publisher or organization."
+    ],
+    "warning": [
+      "This book is a work of satire and parody. It humorously examines personal-finance publishing, motivational business culture, wealth comparisons, and the habit of presenting familiar ideas as secret formulas.",
+      "References to assets, liabilities, debt, leverage, cash flow, taxes, property, and passive income are used in a satirical context. The book does not recommend borrowing money, taking on debt, investing in property, starting a business, or making financial decisions on the basis of its jokes.",
+      "The narrator's claims and conclusions are deliberately unreliable. Please do not mistake confidence, expensive vocabulary, or a seminar ticket for expertise."
+    ],
+    "disclaimer": [
+      "This book is intended solely for entertainment, commentary, and general discussion. It is not financial, investment, tax, accounting, legal, or professional advice.",
+      "Nothing in this book should be treated as a recommendation to borrow, lend, invest, purchase property, establish a business, use leverage, avoid saving, or pursue any particular financial strategy. Financial decisions involve individual circumstances and risks; readers should seek qualified independent advice where appropriate.",
+      "Any examples, characters, businesses, figures, or financial claims are fictional or satirical unless expressly stated otherwise. The author and publisher make no promise or guarantee of financial results."
+    ],
+    "synopsis": [
+      "Every family has a financial success story. Unfortunately, the narrator's best friend's family has a much more expensive one.",
+      "His father has a job, pays the bills, saves carefully, buys groceries, and provides a stable home. His best friend's father owns businesses, property, and the sort of swimming pool that makes ordinary childhood memories feel financially inadequate.",
+      "After comparing the two men, the son reaches a devastating conclusion: his father may have done everything right, but he was not rich enough.",
+      "Determined to understand wealth, the son discovers the language of financial gurus. Assets. Liabilities. Cash flow. Leverage. Passive income. Other people's money. Each new phrase makes him sound more knowledgeable, even when he becomes less capable of explaining what anyone should actually do.",
+      "Before long, he is teaching lessons he has not tested, offering formulas he has not calculated, and explaining that every difficult question can be solved by changing one's mindset.",
+      "His greatest discovery is not how to become rich. It is that people will pay to hear someone explain how to become rich.",
+      "My Dad Wasn't Rich Enough is a comedy about comparison, borrowed wisdom, financial vocabulary, motivational publishing, and the curious business of selling a map without knowing the destination.",
+      "My father spent thirty years building financial security for his family. I spent several months explaining why he was financially unsuccessful. Then I published a book about it.",
+      "He bought a copy.",
+      "For the first time in his life, he finally understood how I intended to make money."
+    ],
+    "authorsNote": [
+      "This book began with a simple and deeply unfair comparison: one father had a steady job and managed his responsibilities; another had more money, more property, and a swimming pool.",
+      "The son in this story decides that the difference must reveal a profound financial truth. He then spends the rest of the book trying to explain that truth using every impressive phrase he can remember.",
+      "The satire is aimed at the performance of expertise: the confident promise, the universal formula, the inspirational slogan, and the convenient omission of practical details. It is not an argument that financial education is useless, that responsible work is foolish, or that every author who writes about money is a fraud.",
+      "Most of all, this is a story about the difference between understanding an idea and learning how to sell the sound of understanding it.",
+      "Read the narrator's lessons with the skepticism he never quite develops."
+    ],
+    "acknowledgements": [
+      "To the fathers who worked, saved, paid bills, bought groceries, and quietly kept the household running: this book owes you an apology.",
+      "To the friends whose swimming pools created entirely unnecessary childhood comparisons: thank you for the inspiration.",
+      "To every reader who has ever attended a seminar, highlighted a motivational sentence, or bought a book because its cover promised a shortcut: you helped make this satire possible.",
+      "And finally, to the readers of this book: thank you for making the narrator's business model work."
+    ],
+    "tableOfContents": [
+      {
+        "label": "PART I — THE GREAT FINANCIAL DISAPPOINTMENT",
+        "items": [
+          {
+            "number": "01",
+            "title": "My Dad Had a Job. My Friend's Dad Had a Company."
+          },
+          {
+            "number": "02",
+            "title": "Two Fathers, One Unfortunate Comparison"
+          },
+          {
+            "number": "03",
+            "title": "My Father's Salary Wasn't Impressive Enough"
+          },
+          {
+            "number": "04",
+            "title": "The Day I Discovered My Friend's Swimming Pool"
+          }
+        ]
+      },
+      {
+        "label": "PART II — FINANCIAL WISDOM FROM SOMEONE ELSE'S FATHER",
+        "items": [
+          {
+            "number": "05",
+            "title": "The Rich Don't Work for Money. They Make Other People Work."
+          },
+          {
+            "number": "06",
+            "title": "Debt Is Good. Repayment Is Another Chapter."
+          },
+          {
+            "number": "07",
+            "title": "Assets, Liabilities, and My Father's House"
+          },
+          {
+            "number": "08",
+            "title": "Why Saving Money Is Less Exciting Than Borrowing It"
+          },
+          {
+            "number": "09",
+            "title": "My Friend's Dad Bought Property. Mine Bought Groceries."
+          }
+        ]
+      },
+      {
+        "label": "PART III — THE WONDERFUL WORLD OF FINANCIAL TERMINOLOGY",
+        "items": [
+          {
+            "number": "10",
+            "title": "Cash Flow: Two Words That Make You Sound Wealthy"
+          },
+          {
+            "number": "11",
+            "title": "Financial Literacy: Learning Expensive Vocabulary"
+          },
+          {
+            "number": "12",
+            "title": "Passive Income: Making Money While Explaining How to Make Money"
+          },
+          {
+            "number": "13",
+            "title": "Taxes Are Complicated. Hire Someone."
+          },
+          {
+            "number": "14",
+            "title": "How to Buy Assets Without Knowing Which Assets to Buy"
+          }
+        ]
+      },
+      {
+        "label": "PART IV — THE BUSINESS OF BECOMING RICH",
+        "items": [
+          {
+            "number": "15",
+            "title": "Start a Business. Preferably a Successful One."
+          },
+          {
+            "number": "16",
+            "title": "Other People's Money: A Wonderful Concept Until They Want It Back"
+          },
+          {
+            "number": "17",
+            "title": "Leverage: Making Small Mistakes Much Bigger"
+          },
+          {
+            "number": "18",
+            "title": "How to Become a Millionaire by Attending Millionaire Seminars"
+          },
+          {
+            "number": "19",
+            "title": "The Financial Freedom Formula Nobody Asked Me to Calculate"
+          }
+        ]
+      },
+      {
+        "label": "PART V — THE GURU HAS ARRIVED",
+        "items": [
+          {
+            "number": "20",
+            "title": "Think Rich, Speak Rich, Charge Rich"
+          },
+          {
+            "number": "21",
+            "title": "How to Turn Common Sense into a Bestseller"
+          },
+          {
+            "number": "22",
+            "title": "Seven Financial Lessons That Sound Better Than They Work"
+          },
+          {
+            "number": "23",
+            "title": "My Friend's Dad Did It. Why Can't You?"
+          },
+          {
+            "number": "24",
+            "title": "The Secret to Wealth: Explaining the Secret to Wealth"
+          }
+        ]
+      },
+      {
+        "label": "PART VI — THE FINAL FINANCIAL REVELATION",
+        "items": [
+          {
+            "number": "25",
+            "title": "I Wrote a Book About Money. Now I Have Money."
+          },
+          {
+            "number": "26",
+            "title": "My Father Finally Read My Book"
+          },
+          {
+            "number": "27",
+            "title": "The Man Who Wasn't Rich Enough Was Right About One Thing"
+          },
+          {
+            "number": "28",
+            "title": "Thank You for Buying My Book. That Was Your First Investment."
+          }
+        ]
+      }
+    ]
   }
 ]

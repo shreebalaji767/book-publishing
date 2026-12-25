@@ -57,6 +57,7 @@ function renderBook(published){
  const editorial=(id,title,items)=>items&&items.length?'<section class="book-editorial publication-section" id="'+id+'"><p class="eyebrow">PUBLICATION MATTER</p><h2>'+esc(title)+'</h2>'+paragraphs(items)+'</section>':'';
  host.innerHTML=
   '<div class="detail-layout"><div class="detail-copy"><p class="eyebrow">'+esc((book.genres||[]).join(' · '))+'</p><h1>'+esc(book.title)+'</h1><p class="subtitle">'+esc(book.subtitle||'')+'</p><p class="muted">By '+esc(book.author)+'</p><p class="description">'+esc(book.description)+'</p><div class="meta"><span>'+esc(book.language||'English')+'</span><span>'+esc(book.status||'Ongoing')+'</span><span>'+esc(book.structureLabel||'')+'</span></div></div></div>'+
+  editorial('warning','Warning',book.warning)+
   editorial('copyright','Copyright & Publication',book.copyrightPage)+
   editorial('disclaimer','Disclaimer',book.disclaimer)+
   editorial('synopsis','Synopsis',book.synopsis)+

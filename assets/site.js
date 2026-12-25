@@ -137,7 +137,7 @@ function renderBook(published){
    let tocPosition=0;
    const normalizeTitle=value=>String(value||'').normalize('NFKC').replace(/[’‘]/g,"'").replace(/[“”]/g,'"').replace(/^(?:chapter\s+\d+|introduction|conclusion|epilogue)\s*(?:—|-|:)\s*/i,'').replace(/[^\p{L}\p{N}]+/gu,' ').trim().toLowerCase();
    list.innerHTML=book.tableOfContents.map(g=>'<section class="toc-group"><h3>'+esc(g.label)+'</h3><ul class="chapter-list">'+g.items.map(item=>{
-    const chapter=chapters.find(c=>normalizeTitle(c.title)===normalizeTitle(item.title))||chapters[tocPosition];
+    const chapter=chapters.find(c=>Number(c.number)===Number(item.number))||chapters.find(c=>normalizeTitle(c.title)===normalizeTitle(item.title));
     tocPosition++;
     const label='<span class="chapter-num">'+esc(item.number)+'</span><span>'+esc(item.title)+'</span>';
     return '<li>'+(chapter?'<a href="'+url('read/?book='+encodeURIComponent(book.slug)+'&chapter='+chapter.number)+'">'+label+'<span class="chapter-arrow">↗</span></a>':'<span class="chapter-unavailable">'+label+'</span>')+'</li>';

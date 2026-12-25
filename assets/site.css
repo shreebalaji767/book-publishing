@@ -1742,3 +1742,46 @@ button,a,input,select{touch-action:manipulation}
  border-color:#aab9b3;
  box-shadow:0 12px 28px rgba(25,35,35,.07);
 }
+
+
+/* The Science of Looking Busy — roomier table of contents */
+#book-detail.book-science-of-looking-busy .contents{
+  max-width:900px;
+  padding:clamp(24px,4vw,38px);
+}
+#book-detail.book-science-of-looking-busy .contents-intro{
+  margin-bottom:38px;
+  line-height:1.9;
+}
+#book-detail.book-science-of-looking-busy .toc-groups{
+  gap:clamp(30px,4vw,42px)!important;
+}
+#book-detail.book-science-of-looking-busy .toc-group h3{
+  padding-bottom:16px;
+  font-size:11px;
+}
+#book-detail.book-science-of-looking-busy .toc-group .chapter-list{
+  margin-top:8px;
+}
+#book-detail.book-science-of-looking-busy .toc-group .chapter-list li{
+  border-color:var(--line);
+}
+#book-detail.book-science-of-looking-busy .toc-group .chapter-list a{
+  gap:16px;
+  padding:18px 10px;
+  font-size:14px;
+  line-height:1.7;
+}
+#book-detail.book-science-of-looking-busy .toc-group .chapter-num{
+  min-width:28px;
+  font-size:12px;
+}
+@media(max-width:640px){
+  #book-detail.book-science-of-looking-busy .contents{padding:22px 18px}
+  #book-detail.book-science-of-looking-busy .contents-intro{margin-bottom:28px}
+  #book-detail.book-science-of-looking-busy .toc-group .chapter-list a{
+    padding:16px 5px;
+    gap:12px;
+    font-size:13px;
+  }
+}

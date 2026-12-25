@@ -1,10 +1,10 @@
-const CACHE='book-publishing-static-v38';
+const CACHE='book-publishing-static-v39';
 const BASE='/book-publishing/';
 const CORE=[
   BASE,BASE+'index.html',BASE+'books/',BASE+'books/index.html',
   BASE+'about/',BASE+'about/index.html',BASE+'book/',BASE+'book/index.html',
   BASE+'read/',BASE+'read/index.html',BASE+'assets/site.css',BASE+'assets/site.js',
-  BASE+'data/books.json',BASE+'data/chapters/architecture-of-power.json',BASE+'data/chapters/science-of-looking-busy.json',
+  BASE+'data/books.json',BASE+'data/chapters/architecture-of-power.json',BASE+'data/chapters/science-of-looking-busy.json',BASE+'data/chapters/my-dad-wasnt-rich-enough.json',
   BASE+'manifest.webmanifest',BASE+'favicon.svg',BASE+'assets/asterfold-mark.svg'
 ];
 self.addEventListener('install',event=>event.waitUntil(

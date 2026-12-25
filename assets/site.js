@@ -197,7 +197,7 @@ async function renderReader(published){
    '<div class="reader-toolbar">'+
     '<a class="reader-back" href="'+url('book/?id='+encodeURIComponent(slug))+'"><span aria-hidden="true">←</span><span><small>BACK TO BOOK</small><strong>'+esc(book.title)+'</strong></span></a>'+
     '<div class="reader-location"><span>READING EDITION</span><strong>'+String(i+1).padStart(2,'0')+' <i>/</i> '+String(chapters.length).padStart(2,'0')+'</strong></div>'+
-    '<div class="reader-actions"><button id="font-down" title="Decrease text size" aria-label="Decrease text size">A−</button><button id="font-up" title="Increase text size" aria-label="Increase text size">A+</button><button id="bookmark" title="Bookmark this chapter">☆</button><button id="save-offline" title="Save book for offline reading">↓</button></div>'+
+    '<div class="reader-actions"><button id="font-down" title="Decrease text size" aria-label="Decrease text size">A−</button><button id="font-up" title="Increase text size" aria-label="Increase text size">A+</button><button id="bookmark" title="Bookmark this chapter">☆</button><button id="save-offline" title="Save book for offline reading">↓</button><select id="translate-language" class="reader-translate-select" aria-label="Translate chapter language" title="Choose translation language"><option value="hi">हिन्दी</option><option value="bn">বাংলা</option><option value="ta">தமிழ்</option><option value="te">తెలుగు</option><option value="mr">मराठी</option><option value="gu">ગુજરાતી</option><option value="ur">اردو</option><option value="es">Español</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="it">Italiano</option><option value="pt">Português</option><option value="ru">Русский</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="zh-CN">简体中文</option><option value="ar">العربية</option><option value="id">Bahasa Indonesia</option><option value="tr">Türkçe</option><option value="vi">Tiếng Việt</option></select><button id="translate-chapter" type="button" title="Translate this chapter using the free MyMemory service">文A</button></div>'+
    '</div>'+
    '<div class="reader-workspace"><div class="reader-document">'+
     '<div class="document-topline"><span>ASTERFOLD PRESS</span><span>THE READING ROOM · '+String(number).padStart(2,'0')+'</span></div>'+
@@ -208,6 +208,56 @@ async function renderReader(published){
    '<div class="reader-bottom"><label class="chapter-jump"><span>JUMP TO SECTION</span><select id="chapter-jump" aria-label="Jump to chapter">'+chapterOptions+'</select></label>'+
     '<nav class="reader-nav" aria-label="Chapter navigation"><a class="reader-prev" href="'+(prev?url('read/?book='+encodeURIComponent(slug)+'&chapter='+prev.number):url('book/?id='+encodeURIComponent(slug)))+'"><small>PREVIOUS</small><strong>'+(prev?esc(prev.title):'Book details')+'</strong></a><a class="reader-contents" href="'+url('book/?id='+encodeURIComponent(slug))+'">CONTENTS</a><a class="reader-next" href="'+(next?url('read/?book='+encodeURIComponent(slug)+'&chapter='+next.number):url('book/?id='+encodeURIComponent(slug)))+'"><small>NEXT</small><strong>'+(next?esc(next.title):'Back to book')+' →</strong></a></nav>'+
    '</div>';
+  const originalChapterHTML=$('#chapter-text').innerHTML;
+  const translateButton=$('#translate-chapter');
+  const translateLanguage=$('#translate-language');
+  const translationStatus=document.createElement('p');
+  translationStatus.className='translation-status';
+  translationStatus.setAttribute('role','status');
+  translationStatus.textContent='Free translation uses MyMemory (daily character limits apply). Chapter text is sent to that service only when you translate.';
+  $('#chapter-text').insertAdjacentElement('beforebegin',translationStatus);
+  let translated=false;
+  translateButton.onclick=async()=>{
+   if(translated){
+    $('#chapter-text').innerHTML=originalChapterHTML;
+    translated=false;
+    translateButton.textContent='文A';
+    translateButton.title='Translate this chapter';
+    translationStatus.textContent='Showing the original chapter.';
+    return;
+   }
+   const source=String(chapter.content||'');
+   const target=translateLanguage.value;
+   if(!source.trim()){translationStatus.textContent='There is no chapter text to translate.';return}
+   translateButton.disabled=true;
+   translateButton.textContent='…';
+   translationStatus.textContent='Translating chapter. Please keep this page open…';
+   try{
+    const pieces=[];
+    const chars=Array.from(source);
+    for(let start=0;start<chars.length;start+=350)pieces.push(chars.slice(start,start+350).join(''));
+    const results=[];
+    for(let i=0;i<pieces.length;i++){
+     const params=new URLSearchParams({q:pieces[i],langpair:'autodetect|'+target});
+     const response=await fetch('https://api.mymemory.translated.net/get?'+params.toString());
+     if(!response.ok)throw Error('Translation service returned '+response.status);
+     const payload=await response.json();
+     if(Number(payload.responseStatus)!==200||!payload.responseData?.translatedText)throw Error(payload.responseDetails||'Translation unavailable');
+     results.push(payload.responseData.translatedText);
+     translationStatus.textContent='Translating… '+Math.round((i+1)/pieces.length*100)+'%';
+    }
+    $('#chapter-text').innerHTML=markdownText(results.join(''));
+    translated=true;
+    translateButton.textContent='↶';
+    translateButton.title='Show original chapter';
+    translationStatus.textContent='Translated. Machine translation may contain errors. Free anonymous usage is limited to about 5,000 characters per day.';
+   }catch(error){
+    translationStatus.textContent='Could not translate this chapter: '+(error.message||'Please try again later.');
+   }finally{
+    translateButton.disabled=false;
+    if(!translated)translateButton.textContent='文A';
+   }
+  };
   let size=18;
   $('#font-down').onclick=()=>{size=Math.max(15,size-1);$('#chapter-text').style.fontSize=size+'px'};
   $('#font-up').onclick=()=>{size=Math.min(25,size+1);$('#chapter-text').style.fontSize=size+'px'};

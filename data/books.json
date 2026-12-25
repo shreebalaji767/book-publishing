@@ -101,8 +101,8 @@
     "featured": false,
     "language": "English",
     "chapterFile": "science-of-looking-busy.json",
-    "structureLabel": "24 chapters · 3 parts",
-    "contentsDescription": "Introduction and 24 chapters across three parts.",
+    "structureLabel": "24 chapters · conclusion",
+    "contentsDescription": "Introduction, 24 chapters across three parts, and the conclusion.",
     "copyrightPage": [
       "Copyright © 2026 A. N. Occupied. All rights reserved.",
       "No part of this publication may be reproduced, distributed, or transmitted in any form without prior written permission from the publisher, except for brief quotations used in reviews, criticism, or educational discussion.",
@@ -282,6 +282,15 @@
           {
             "number": "24",
             "title": "Congratulations: You Are Now Too Busy to Read This Book"
+          }
+        ]
+      },
+      {
+        "label": "CONCLUSION",
+        "items": [
+          {
+            "number": "—",
+            "title": "The Fine Art of Being Busy Without Forgetting to Work"
           }
         ]
       }

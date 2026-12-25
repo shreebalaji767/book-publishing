@@ -20,7 +20,10 @@ function renderHome(){
  let current=0;
  button.addEventListener('click',()=>{
   current=(current+1)%parodyQuotes.length;
+  quote.classList.remove('quote-changing');
+  void quote.offsetWidth;
   quote.textContent='“'+parodyQuotes[current]+'”';
+  quote.classList.add('quote-changing');
   if(index)index.textContent='OBSERVATION '+String(current+1).padStart(2,'0')+' / '+String(parodyQuotes.length).padStart(2,'0');
  });
 }

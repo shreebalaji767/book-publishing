@@ -82,5 +82,243 @@
       "Asterfold Press is an independent digital publishing imprint operating as the Office of Narrative Affairs. It publishes and presents original writing across ideas, fiction, and nonfiction, with an emphasis on considered presentation and reader-friendly access.",
       "Our approach is simple: respect the work, make it easy to discover, and give every publication a clear place on the record."
     ]
+  },
+  {
+    "id": "science-of-looking-busy",
+    "slug": "science-of-looking-busy",
+    "title": "The Science of Looking Busy",
+    "subtitle": "An Advanced Guide to Appearing Productive Without the Unnecessary Complication of Actually Being Productive",
+    "author": "A. N. Occupied",
+    "description": "A serious examination of visible activity, professional urgency, workplace rituals, and the fine distinction between doing work and creating the impression that work is being done.",
+    "genres": [
+      "Satire",
+      "Humour",
+      "Nonfiction",
+      "Workplace"
+    ],
+    "status": "In preparation",
+    "published": true,
+    "featured": false,
+    "language": "English",
+    "chapterFile": "science-of-looking-busy.json",
+    "structureLabel": "24 chapters · 4 parts",
+    "contentsDescription": "Introduction, 24 chapters across four parts, a conclusion, and a final appendix.",
+    "copyrightPage": [
+      "Copyright © 2026 A. N. Occupied. All rights reserved.",
+      "No part of this publication may be reproduced, distributed, or transmitted in any form without prior written permission from the publisher, except for brief quotations used in reviews, criticism, or educational discussion.",
+      "This book is a work of satire and humour. Its theories, terminology, research institutions, professional principles, and scientific conclusions are presented for entertainment purposes.",
+      "Any resemblance to actual productivity experts, workplace philosophers, management consultants, or individuals who regularly announce that they are extremely busy is entirely coincidental.",
+      "First Edition: 2026.",
+      "Published independently."
+    ],
+    "disclaimer": [
+      "This book is not intended to increase your productivity.",
+      "In fact, if you are reading this book during working hours, you may already be demonstrating one of its central principles.",
+      "The author makes no guarantees regarding professional advancement, salary increases, workplace recognition, or improved relationships with management.",
+      "The techniques discussed herein should not be confused with genuine professional competence, actual task completion, or meaningful contribution to society.",
+      "The author accepts no responsibility for readers who become so convincing at appearing busy that their employers begin assigning them important responsibilities.",
+      "Please exercise caution.",
+      "Looking busy is considerably easier than explaining why nothing has been completed."
+    ],
+    "synopsis": [
+      "In today's professional world, everyone is busy.",
+      "Employees are busy. Managers are busy. Consultants are exceptionally busy. Even people who have absolutely nothing to do appear to be experiencing an unusually demanding afternoon.",
+      "But what does it actually mean to be busy?",
+      "Is it completing tasks? Solving problems? Producing measurable results? Or is it simply maintaining an appropriate level of visible activity while ensuring that nobody develops the unfortunate impression that you might have some free time?",
+      "In The Science of Looking Busy, A. N. Occupied investigates one of the most overlooked disciplines of modern professional life: the art of appearing productive.",
+      "Through carefully constructed theories, questionable scientific principles, fictional case studies, and surprisingly convincing workplace observations, this groundbreaking guide explores why visible activity is frequently mistaken for meaningful achievement.",
+      "Discover why walking quickly can create an impression of urgency, why carrying documents suggests responsibility, why a serious expression is worth more than several completed assignments, and why the phrase “I'm just finishing something” is among the most versatile tools in professional communication.",
+      "Learn the importance of strategic meetings, carefully scheduled breaks, unnecessary complexity, professional sighing, and the subtle art of making ordinary tasks appear exceptionally demanding.",
+      "Most importantly, understand the fundamental distinction between doing work and creating the impression that work is being done.",
+      "Because in a world where everyone claims to be overwhelmed, the truly successful individual is not necessarily the one who accomplishes the most.",
+      "It is the one who looks as though accomplishing anything would require an extraordinary sacrifice.",
+      "A practical guide for anyone who has ever been asked, “Are you busy?” while doing absolutely nothing."
+    ],
+    "authorsNote": [
+      "I have spent considerable time observing people at work.",
+      "Some work efficiently. Some work inefficiently. Some work so enthusiastically that they accidentally create additional work for everyone around them.",
+      "And then there are those who appear to be working at all times, regardless of whether there is any identifiable evidence of work taking place.",
+      "These individuals have fascinated me for years.",
+      "They arrive with purpose, walk with determination, stare at screens with professional concern, and respond to simple questions as though they have just been interrupted during negotiations involving several international governments.",
+      "Naturally, I began investigating.",
+      "My objective was simple: to understand how an individual could maintain such an impressive appearance of professional activity without becoming unnecessarily distracted by the actual completion of tasks.",
+      "What followed was an extensive examination of workplace behaviour, human psychology, organizational habits, and the remarkable power of a well-timed sigh.",
+      "This book is the result of that investigation.",
+      "Some readers may find its conclusions unconventional. Others may recognize certain techniques from their own professional environments.",
+      "I encourage both groups to continue reading.",
+      "After all, knowledge is important.",
+      "And appearing knowledgeable is sometimes even more important.",
+      "One final recommendation: read this book slowly.",
+      "There is no advantage in finishing it quickly and giving people the impression that you have nothing else to do."
+    ],
+    "acknowledgements": [
+      "First, I would like to thank everyone who has ever said, “I've been extremely busy,” without providing any further explanation.",
+      "Your contributions to this field have been invaluable.",
+      "I am grateful to those who have attended meetings that could have been emails, emails that could have been conversations, and conversations that could have been avoided entirely.",
+      "Special appreciation goes to individuals who carry folders from one room to another without any apparent destination. Your dedication to the appearance of administrative responsibility has inspired an entire generation of observers.",
+      "I would also like to acknowledge the people who respond to every question with, “Let me look into that.”",
+      "Your ability to transform a simple question into an indefinite professional commitment deserves recognition.",
+      "Finally, I thank all those who have made this book possible by consistently demonstrating that being occupied and being useful are two entirely separate achievements.",
+      "Without you, this research would have taken considerably longer.",
+      "Or perhaps considerably less time.",
+      "Unfortunately, I was very busy."
+    ],
+    "tableOfContents": [
+      {
+        "label": "INTRODUCTION",
+        "items": [
+          {
+            "number": "—",
+            "title": "The Productivity Illusion"
+          }
+        ]
+      },
+      {
+        "label": "PART I — UNDERSTANDING THE SCIENCE",
+        "items": [
+          {
+            "number": "01",
+            "title": "The Difference Between Working and Looking Like You're Working"
+          },
+          {
+            "number": "02",
+            "title": "The Psychology of the Permanently Occupied Individual"
+          },
+          {
+            "number": "03",
+            "title": "Why Movement Is Frequently Mistaken for Progress"
+          },
+          {
+            "number": "04",
+            "title": "The Strategic Importance of a Serious Facial Expression"
+          },
+          {
+            "number": "05",
+            "title": "Understanding the Relationship Between Coffee and Productivity"
+          }
+        ]
+      },
+      {
+        "label": "PART II — PRACTICAL TECHNIQUES",
+        "items": [
+          {
+            "number": "06",
+            "title": "Walking Quickly Without Having a Destination"
+          },
+          {
+            "number": "07",
+            "title": "The Advanced Art of Staring at a Computer Screen"
+          },
+          {
+            "number": "08",
+            "title": "How to Carry Documents With No Intention of Reading Them"
+          },
+          {
+            "number": "09",
+            "title": "Mastering the Professional Language of Being Overwhelmed"
+          },
+          {
+            "number": "10",
+            "title": "The Strategic Use of Meetings to Avoid Actual Work"
+          },
+          {
+            "number": "11",
+            "title": "How to Make a Simple Task Look Extremely Complicated"
+          },
+          {
+            "number": "12",
+            "title": "The Importance of Sighing at Regular Intervals"
+          }
+        ]
+      },
+      {
+        "label": "PART III — ADVANCED PROFESSIONAL TECHNIQUES",
+        "items": [
+          {
+            "number": "13",
+            "title": "The Science of Replying Without Solving Anything"
+          },
+          {
+            "number": "14",
+            "title": "How to Use Deadlines to Create Artificial Urgency"
+          },
+          {
+            "number": "15",
+            "title": "Delegation: Making Other People Look Busy Too"
+          },
+          {
+            "number": "16",
+            "title": "Why Your Calendar Should Never Have Empty Spaces"
+          },
+          {
+            "number": "17",
+            "title": "The Art of Saying “I'm Just Finishing Something”"
+          },
+          {
+            "number": "18",
+            "title": "Creating the Appearance of a Major Breakthrough"
+          }
+        ]
+      },
+      {
+        "label": "PART IV — MASTERY OF THE PROFESSION",
+        "items": [
+          {
+            "number": "19",
+            "title": "Becoming Indispensable by Being Permanently Unavailable"
+          },
+          {
+            "number": "20",
+            "title": "The Busy Person's Guide to Avoiding Additional Responsibilities"
+          },
+          {
+            "number": "21",
+            "title": "How to Survive a Day Without Producing Anything"
+          },
+          {
+            "number": "22",
+            "title": "Measuring Success Through the Exhaustion of Others"
+          },
+          {
+            "number": "23",
+            "title": "Maintaining Your Reputation During Periods of Actual Productivity"
+          },
+          {
+            "number": "24",
+            "title": "Congratulations: You Are Now Too Busy to Read This Book"
+          }
+        ]
+      },
+      {
+        "label": "CONCLUSION",
+        "items": [
+          {
+            "number": "—",
+            "title": "The Ultimate Achievement: Having Nothing to Do and Nobody Knowing It"
+          }
+        ]
+      },
+      {
+        "label": "FINAL APPENDIX",
+        "items": [
+          {
+            "number": "A",
+            "title": "The Busy Person's Professional Vocabulary"
+          },
+          {
+            "number": "B",
+            "title": "The Ten Commandments of Looking Busy"
+          },
+          {
+            "number": "C",
+            "title": "A Self-Assessment Test: Are You Actually Working?"
+          },
+          {
+            "number": "D",
+            "title": "Certificate of Advanced Professional Occupation"
+          }
+        ]
+      }
+    ]
   }
 ]
